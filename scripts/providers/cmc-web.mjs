@@ -184,9 +184,28 @@ async function fetchMarketPairsById(cmcId) {
   return body?.data || null;
 }
 
+async function cmcIdFromSlug(slug) {
+  const s = String(slug || "").trim();
+  if (!s) return null;
+  const url = new URL(`${CMC_DATA}/cryptocurrency/detail`);
+  url.searchParams.set("slug", s);
+  try {
+    const body = await fetchJsonWithRetry(url, { headers: HEADERS }, 2);
+    const id = body?.data?.id;
+    return id != null ? id : null;
+  } catch {
+    return null;
+  }
+}
+
 async function resolveCmcId(coin) {
   if (coin.cmcId != null) return coin.cmcId;
   if (typeof coin.id === "number") return coin.id;
+  // Prefer stored slug (almost always present) over ambiguous symbol search.
+  if (coin.cmcSlug) {
+    const fromSlug = await cmcIdFromSlug(coin.cmcSlug);
+    if (fromSlug != null) return fromSlug;
+  }
   const symbol = String(coin.symbol || "").toUpperCase();
   if (!symbol) return null;
   const search = new URL(`${CMC_DATA}/search`);

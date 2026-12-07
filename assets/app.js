@@ -611,15 +611,20 @@ function coinReadiness(coin) {
   return "other";
 }
 
-const STATUS_RANK = {
-  "post-quantum": 0,
-  planned: 1,
-  vulnerable: 2,
-  unchecked: 3,
-};
-
-function statusRank(statusObj) {
-  return STATUS_RANK[statusVisual(statusObj).kind] ?? 99;
+/**
+ * Sort buckets for sign/addr/tx columns:
+ *   up:   FULLY PQ → planned → no-PQ → unchecked
+ *   down: unchecked → no-PQ → planned → FULLY PQ
+ * Fully PQ = signatures PQ + addresses PQ + transactions PQ.
+ * A single PQ column (not all three) sorts just after Fully PQ, before planned.
+ */
+function statusColumnSortRank(coin, field) {
+  if (isFullyGreen(coin)) return 0; // sign + addr + tx
+  const kind = statusVisual(coinStatus(coin, field)).kind;
+  if (kind === "post-quantum") return 1; // this column only — not Fully PQ
+  if (kind === "planned") return 2;
+  if (kind === "vulnerable") return 3; // no-PQ
+  return 4; // unchecked
 }
 
 function rowMatch(coin, search, filterValue) {
@@ -642,10 +647,9 @@ function compareCoins(a, b, sortKey, sortDir) {
   // Primary key, then always market cap (high → low) as the stable secondary sort.
   let cmp = 0;
   if (statusKeys.has(sortKey)) {
-    const aFull = isFullyGreen(a) ? 0 : 1;
-    const bFull = isFullyGreen(b) ? 0 : 1;
-    if (aFull !== bFull) cmp = aFull - bFull;
-    else cmp = (statusRank(coinStatus(a, sortKey)) - statusRank(coinStatus(b, sortKey))) * dir;
+    cmp =
+      (statusColumnSortRank(a, sortKey) - statusColumnSortRank(b, sortKey)) *
+      dir;
   } else if (sortKey === "coin") {
     cmp =
       String(a.name || "").localeCompare(String(b.name || ""), undefined, {

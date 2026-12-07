@@ -58,6 +58,7 @@ function orderCoinRow(row, aiEntry) {
   if (row.cmcSlug) out.cmcSlug = String(row.cmcSlug);
   if (row.coingeckoId) out.coingeckoId = String(row.coingeckoId);
   if (row.githubUrl) out.githubUrl = row.githubUrl;
+  if (row.githubCheckedAt) out.githubCheckedAt = dateOnly(row.githubCheckedAt);
   out.marketCapUsd = roundUsd(row.marketCapUsd, { money: true });
   const price = roundUsd(row.priceUsd);
   if (price != null) out.priceUsd = price;

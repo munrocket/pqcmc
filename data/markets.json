@@ -451,6 +451,9 @@
     "biconomy",
     "weex"
   ],
+  "ants": [
+    "ourbit"
+  ],
   "anyone": [
     "kucoin",
     "mexc",
@@ -1131,6 +1134,18 @@
   "blkgrwon": [
     "gate"
   ],
+  "blur": [
+    "binance",
+    "coinbase-exchange",
+    "okx",
+    "gate",
+    "mexc",
+    "bybit",
+    "htx",
+    "lbank",
+    "bingx",
+    "kraken"
+  ],
   "bnb": [
     "binance",
     "coinbase-exchange",
@@ -1648,6 +1663,18 @@
     "ourbit",
     "bitunix",
     "hotcoin-global"
+  ],
+  "coinb": [
+    "binance",
+    "lbank",
+    "ourbit",
+    "hotcoin-global",
+    "biconomy",
+    "poloniex",
+    "tokocrypto",
+    "bitkan",
+    "digifinex",
+    "easicoin"
   ],
   "coindepo": [
     "mexc",

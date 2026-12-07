@@ -70,29 +70,52 @@ export function isMissingMarketCap(value) {
   return !Number.isFinite(n) || n <= 0;
 }
 
-/**
- * Prefer quote.USD.market_cap; else self_reported_market_cap (treat as real).
- */
-export function marketCapFromCmcAsset(asset) {
+/** CMC verified quote market cap only. */
+export function verifiedMarketCapFromCmcAsset(asset) {
   const verified = asset?.quote?.USD?.market_cap;
   if (!isMissingMarketCap(verified)) return Number(verified);
+  return null;
+}
+
+/** CMC self-reported / unverified market cap. */
+export function unverifiedMarketCapFromCmcAsset(asset) {
   const selfReported = asset?.self_reported_market_cap;
   if (!isMissingMarketCap(selfReported)) return Number(selfReported);
   return null;
 }
 
-/** Fill marketCapUsd from CMC quotes for coins still missing a usable cap. */
-export async function fillMissingMarketCapsFromCmc(apiKey, coins) {
-  if (!apiKey) return 0;
-  const missing = coins.filter((c) => isMissingMarketCap(c.marketCapUsd));
-  if (missing.length === 0) return 0;
+/**
+ * Prefer quote.USD.market_cap; else self_reported_market_cap.
+ */
+export function marketCapFromCmcAsset(asset) {
+  return (
+    verifiedMarketCapFromCmcAsset(asset) ??
+    unverifiedMarketCapFromCmcAsset(asset)
+  );
+}
+
+/**
+ * Fill marketCapUsd from CMC quotes.
+ * Order per coin: verified mcap → unverified mcap. Also sets priceUsd / cmcLogoUrl when present.
+ * @param {{ onlyMissing?: boolean }} [opts] when true, skip coins that already have a mcap
+ */
+export async function fillMarketCapsFromCmc(
+  apiKey,
+  coins,
+  { onlyMissing = false } = {}
+) {
+  if (!apiKey) return { verified: 0, unverified: 0 };
+  const targets = onlyMissing
+    ? coins.filter((c) => isMissingMarketCap(c.marketCapUsd))
+    : coins;
+  if (targets.length === 0) return { verified: 0, unverified: 0 };
 
   const ids = [
-    ...new Set(missing.map((c) => c.cmcId).filter((id) => id != null)),
+    ...new Set(targets.map((c) => c.cmcId).filter((id) => id != null)),
   ];
   const symbols = [
     ...new Set(
-      missing
+      targets
         .filter((c) => c.cmcId == null)
         .map((c) => String(c.symbol || "").toUpperCase())
         .filter(Boolean)
@@ -121,24 +144,43 @@ export async function fillMissingMarketCapsFromCmc(apiKey, coins) {
     dataBySymbol = body.data || {};
   }
 
-  let filled = 0;
-  for (const coin of missing) {
+  let verified = 0;
+  let unverified = 0;
+  for (const coin of targets) {
     const quote = pickQuoteForCoin(coin, dataBySymbol, dataById);
-    const value = marketCapFromCmcAsset(quote);
+    if (!quote) continue;
     const price = priceFromCmcAsset(quote);
     if (price != null) coin.priceUsd = price;
-    if (isMissingMarketCap(value)) continue;
-    coin.marketCapUsd = value;
     if (coin.cmcId == null && quote.id != null) coin.cmcId = quote.id;
     if (!coin.cmcLogoUrl && quote.id != null) {
       coin.cmcLogoUrl = `https://s2.coinmarketcap.com/static/img/coins/64x64/${quote.id}.png`;
     }
-    filled += 1;
+
+    const v = verifiedMarketCapFromCmcAsset(quote);
+    if (v != null) {
+      coin.marketCapUsd = v;
+      coin.marketCapSource = "cmc";
+      verified += 1;
+      continue;
+    }
+    const u = unverifiedMarketCapFromCmcAsset(quote);
+    if (u != null) {
+      coin.marketCapUsd = u;
+      coin.marketCapSource = "cmc-unverified";
+      unverified += 1;
+    }
   }
   console.log(
-    `[cmc] quotes: filled=${filled} still_missing=${missing.length - filled}`
+    `[cmc] quotes: verified=${verified} unverified=${unverified} ` +
+      `still_missing=${targets.filter((c) => isMissingMarketCap(c.marketCapUsd)).length}`
   );
-  return filled;
+  return { verified, unverified };
+}
+
+/** @deprecated use fillMarketCapsFromCmc */
+export async function fillMissingMarketCapsFromCmc(apiKey, coins) {
+  const r = await fillMarketCapsFromCmc(apiKey, coins, { onlyMissing: true });
+  return r.verified + r.unverified;
 }
 
 function pickInfoForCoin(coin, dataById, dataBySymbol) {
@@ -159,72 +201,87 @@ function pickInfoForCoin(coin, dataById, dataBySymbol) {
   return items.length === 1 ? items[0] : null;
 }
 
-/**
- * Fill githubUrl from CMC metadata urls.source_code only (batched /info).
- * Mutates coin-like objects that have cmcId / symbol / githubUrl.
- */
-export async function fillMissingGithubFromCmc(apiKey, coins) {
-  if (!apiKey) return 0;
-  const missing = coins.filter((c) => !c.githubUrl);
-  if (missing.length === 0) return 0;
-
-  const ids = [
-    ...new Set(
-      missing
-        .map((c) => c.cmcId ?? (typeof c.id === "number" ? c.id : null))
-        .filter((id) => id != null)
-    ),
-  ];
-  const symbols = [
-    ...new Set(
-      missing
-        .filter((c) => (c.cmcId ?? (typeof c.id === "number" ? c.id : null)) == null)
-        .map((c) => String(c.symbol || "").toUpperCase())
-        .filter(Boolean)
-    ),
-  ];
-
-  if (ids.length === 0 && symbols.length === 0) {
-    console.log("[cmc] github: nothing to look up");
-    return 0;
-  }
-
+async function fetchCmcInfoBySymbols(apiKey, symbols, aux = "urls") {
+  const dataBySymbol = {};
+  if (!apiKey || !symbols.length) return dataBySymbol;
   const headers = {
     Accept: "application/json",
     "X-CMC_PRO_API_KEY": apiKey,
   };
-  const dataById = {};
-  const dataBySymbol = {};
   const chunkSize = 100;
-
-  for (let i = 0; i < ids.length; i += chunkSize) {
-    const chunk = ids.slice(i, i + chunkSize);
-    const url = new URL(CMC_INFO);
-    url.searchParams.set("id", chunk.join(","));
-    url.searchParams.set("aux", "urls");
-    const body = await fetchJsonWithRetry(url, { headers });
-    Object.assign(dataById, body.data || {});
-  }
   for (let i = 0; i < symbols.length; i += chunkSize) {
     const chunk = symbols.slice(i, i + chunkSize);
     const url = new URL(CMC_INFO);
     url.searchParams.set("symbol", chunk.join(","));
-    url.searchParams.set("aux", "urls");
+    url.searchParams.set("aux", aux);
     const body = await fetchJsonWithRetry(url, { headers });
     Object.assign(dataBySymbol, body.data || {});
   }
+  return dataBySymbol;
+}
 
+/**
+ * Fill githubUrl from CMC metadata urls.source_code only (batched /info).
+ * Never overwrites an existing githubUrl.
+ */
+export async function fillMissingGithubFromCmc(apiKey, coins) {
+  if (!apiKey) return 0;
+  // Skip coins already looked up (incl. CoinGecko "no repo").
+  const missing = coins.filter((c) => !c.githubUrl && !c.githubCheckedAt);
+  if (missing.length === 0) return 0;
+
+  const symbols = [
+    ...new Set(
+      missing.map((c) => String(c.symbol || "").toUpperCase()).filter(Boolean)
+    ),
+  ];
+  if (symbols.length === 0) {
+    console.log("[cmc] github: nothing to look up");
+    return 0;
+  }
+
+  const dataBySymbol = await fetchCmcInfoBySymbols(apiKey, symbols, "urls");
   let filled = 0;
   for (const coin of missing) {
-    const info = pickInfoForCoin(coin, dataById, dataBySymbol);
+    if (coin.githubUrl) continue;
+    const info = pickInfoForCoin(coin, {}, dataBySymbol);
     const gh = firstGithubUrl(info?.urls?.source_code || []);
     if (!gh) continue;
     coin.githubUrl = gh;
     if (coin.cmcId == null && info?.id != null) coin.cmcId = info.id;
+    if (!coin.cmcLogoUrl && info?.logo) coin.cmcLogoUrl = String(info.logo);
     filled += 1;
   }
   console.log(
-    `[cmc] github: filled=${filled} still_missing=${missing.length - filled} (CMC only)`
+    `[cmc] github: filled=${filled} still_missing=${missing.filter((c) => !c.githubUrl).length}`
   );
+  return filled;
+}
+
+/**
+ * Set cmcLogoUrl from CMC /info for coins that still lack one.
+ * Never overwrites an existing cmcLogoUrl.
+ */
+export async function fillMissingLogoUrlsFromCmc(apiKey, coins) {
+  if (!apiKey) return 0;
+  const missing = coins.filter((c) => !c.cmcLogoUrl);
+  if (missing.length === 0) return 0;
+  const symbols = [
+    ...new Set(
+      missing.map((c) => String(c.symbol || "").toUpperCase()).filter(Boolean)
+    ),
+  ];
+  // /info always includes logo; urls aux is harmless and reusable with github path.
+  const dataBySymbol = await fetchCmcInfoBySymbols(apiKey, symbols, "urls");
+  let filled = 0;
+  for (const coin of missing) {
+    if (coin.cmcLogoUrl) continue;
+    const info = pickInfoForCoin(coin, {}, dataBySymbol);
+    if (!info?.logo) continue;
+    coin.cmcLogoUrl = String(info.logo);
+    if (coin.cmcId == null && info?.id != null) coin.cmcId = info.id;
+    filled += 1;
+  }
+  console.log(`[cmc] logo urls: filled=${filled}`);
   return filled;
 }

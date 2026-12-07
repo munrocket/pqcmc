@@ -2831,46 +2831,46 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "Guardians already sign with ML-DSA, but user-wallet and consensus signatures are still classical; end-to-end PQ is targeted for 2027-02-05.",
-      "checkedAt": "2026-12-06T10:37:52.454Z",
+      "nore": "Guardians already use ML-DSA, but consensus and wallet signatures are not post-quantum and ML-DSA is not the default. End-to-end target is 2027-02-05.",
+      "checkedAt": "2026-12-07T15:36:18.513Z",
       "sources": [
         "https://x.com/LayerZero_Core/status/2129015920853131429",
-        "https://www.tokenpost.com/news/technology/69150",
-        "https://commonware.xyz/code/v2026.7.1/cryptography/src/certificate.rs",
-        "https://github.com/OpenZeppelin/guardian/blob/main/docs/CONCEPTS.md",
-        "https://www.gate.com/news/detail/ZRO/layerzero-labs-unveils-aerie-post-quantum-signature-system-on-october-16-25005751",
-        "https://nitter.cf/LayerZero_Core"
+        "https://docs.layerzero.network/chain/beacon-chain",
+        "https://github.com/gnolang/gno/issues/6572",
+        "https://layerzero.network/blog/explaining-decentralized-verifier-networks",
+        "https://deepwiki.com/commonwarexyz/monorepo",
+        "https://www.tradingview.com/news/coinmarketcal:a4ce2e62d094b:0-layerzero-evm-gains-post-quantum-protection-jan-2027/"
       ]
     },
     "addresses": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "EVM Zone uses Ethereum secp256k1 addresses and existing wallets; user custody is not PQ yet, with the same 2027-02-05 end-to-end target.",
-      "checkedAt": "2026-12-06T10:37:52.454Z",
+      "nore": "EVM Zone uses Ethereum-style 20-byte addresses with existing secp256k1 wallets. User custody is not migrated; included in the 2027-02-05 end-to-end target.",
+      "checkedAt": "2026-12-07T15:36:18.513Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
-        "https://x.com/ryanzarick/status/2128552456124588539",
-        "https://commonware.xyz/code/v2026.7.1/cryptography/src/certificate.rs",
-        "https://github.com/OpenZeppelin/guardian/blob/main/docs/CONCEPTS.md",
-        "https://www.gate.com/news/detail/ZRO/layerzero-labs-unveils-aerie-post-quantum-signature-system-on-october-16-25005751",
-        "https://nitter.cf/LayerZero_Core"
+        "https://x.com/LayerZero_Core/status/2129015920853131429",
+        "https://github.com/gnolang/gno/issues/6572",
+        "https://layerzero.network/blog/explaining-decentralized-verifier-networks",
+        "https://deepwiki.com/commonwarexyz/monorepo",
+        "https://www.tradingview.com/news/coinmarketcal:a4ce2e62d094b:0-layerzero-evm-gains-post-quantum-protection-jan-2027/"
       ]
     },
     "transactions": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "User transactions are EVM/ECDSA-authorized. Jolt Pro execution proofs are PQ, but tx authorization and consensus are not; full PQ target is 2027-02-05.",
-      "checkedAt": "2026-12-06T10:37:52.454Z",
+      "nore": "User transactions are signed Ethereum types (ECDSA/secp256k1). State-transition proofs are post-quantum, but transaction authorization is not. Full PQ targeted 2027-02-05.",
+      "checkedAt": "2026-12-07T15:36:18.513Z",
       "sources": [
-        "https://x.com/LayerZero_Core/status/2129015920853131429",
         "https://docs.layerzero.network/chain/evm-zone",
-        "https://commonware.xyz/code/v2026.7.1/cryptography/src/certificate.rs",
-        "https://github.com/OpenZeppelin/guardian/blob/main/docs/CONCEPTS.md",
-        "https://www.gate.com/news/detail/ZRO/layerzero-labs-unveils-aerie-post-quantum-signature-system-on-october-16-25005751",
-        "https://nitter.cf/LayerZero_Core"
+        "https://x.com/LayerZero_Core/status/2129015920853131429",
+        "https://github.com/gnolang/gno/issues/6572",
+        "https://layerzero.network/blog/explaining-decentralized-verifier-networks",
+        "https://deepwiki.com/commonwarexyz/monorepo",
+        "https://www.tradingview.com/news/coinmarketcal:a4ce2e62d094b:0-layerzero-evm-gains-post-quantum-protection-jan-2027/"
       ]
     },
-    "lastCheckedAt": "2026-12-06T10:37:52.454Z"
+    "lastCheckedAt": "2026-12-07T15:36:18.513Z"
   },
   "xdc": {
     "signatures": {

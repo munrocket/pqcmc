@@ -5,12 +5,17 @@ import { fileURLToPath } from "node:url";
 import { readJson, writeJson, fileExists } from "./utils/io.mjs";
 import {
   fetchTop800FromCmc,
-  fillMissingMarketCapsFromCmc,
+  fillMarketCapsFromCmc,
   fillMissingGithubFromCmc,
+  fillMissingLogoUrlsFromCmc,
   PRICE_BASELINE_DATE,
   isMissingMarketCap,
 } from "./providers/cmc.mjs";
-import { fillMissingGithubFromCoingecko } from "./providers/coingecko.mjs";
+import {
+  fillMissingGithubFromCoingecko,
+  fillMissingMarketCapsAndImagesFromCoingecko,
+  fillBaselinePricesFromCoingecko,
+} from "./providers/coingecko.mjs";
 import {
   appendMissingExchanges,
   fillMissingCoinMarkets,
@@ -70,12 +75,20 @@ const paths = {
 };
 
 /**
- * AI refresh TTL by CMC rank:
+ * AI only runs for forced coins and CMC rank ≤ 200.
+ * First appearance / top-800 churn below that → no AI until they hit top 200.
+ *
+ * Refresh TTL once eligible:
  *   forced (nForced) → Infinity (never age-stale)
  *   rank ≤ 50        → 7 days
  *   rank ≤ 200       → 30 days
- *   else             → Infinity
  */
+function isAiRankEligible(coin) {
+  if (coin.source === "forced") return true;
+  const rank = Number(coin.rank);
+  return Number.isFinite(rank) && rank > 0 && rank <= 200;
+}
+
 function ttlDays(coin) {
   if (coin.source === "forced") return Infinity;
   const rank = Number(coin.rank);
@@ -131,14 +144,23 @@ function mergeCoins(top800, forcedCoins) {
   return merged;
 }
 
-async function downloadLogoIfMissing(url, outPath) {
-  if (!url) return;
-  if (await fileExists(outPath)) return;
-  const res = await fetch(url);
-  if (!res.ok) return;
-  await mkdir(path.dirname(outPath), { recursive: true });
-  const buf = Buffer.from(await res.arrayBuffer());
-  await writeFile(outPath, buf);
+async function downloadLogo(url, outPath) {
+  if (!url) return false;
+  if (await fileExists(outPath)) return true;
+  try {
+    const res = await fetch(url);
+    if (!res.ok) return false;
+    await mkdir(path.dirname(outPath), { recursive: true });
+    const buf = Buffer.from(await res.arrayBuffer());
+    await writeFile(outPath, buf);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function logoPathFor(symbol) {
+  return path.join(LOGO_DIR, `${String(symbol || "").toLowerCase()}.png`);
 }
 
 function defaultStatus() {
@@ -601,6 +623,7 @@ function buildCoinRow(coin, { statuses = null, marketCapUpdatedAt = null } = {})
     cmcSlug: coin.cmcSlug || undefined,
     coingeckoId: coin.coingeckoId || undefined,
     githubUrl: coin.githubUrl || undefined,
+    githubCheckedAt: coin.githubCheckedAt || undefined,
     marketCapUsd,
     marketCapUpdatedAt,
     priceUsd: coin.priceUsd,
@@ -628,6 +651,8 @@ function orderCoinRow(row) {
   if (row.cmcSlug) out.cmcSlug = String(row.cmcSlug);
   if (row.coingeckoId) out.coingeckoId = String(row.coingeckoId);
   if (row.githubUrl) out.githubUrl = row.githubUrl;
+  const ghChecked = dateOnly(row.githubCheckedAt);
+  if (ghChecked) out.githubCheckedAt = ghChecked;
   out.marketCapUsd = roundUsd(row.marketCapUsd, { money: true });
   const price = roundUsd(row.priceUsd);
   if (price != null) out.priceUsd = price;
@@ -692,7 +717,7 @@ async function persistAi(ai, note) {
 }
 
 /**
- * Refresh all market caps from CMC quotes → coins.json (independent of --skip).
+ * Refresh market caps: CMC verified → CMC unverified → keep prior → CoinGecko.
  * CMC chart baselines are skipped when skipBaseline is true (--skip / --force).
  */
 async function refreshRowMarketCaps(apiKey, rows, { skipBaseline = false } = {}) {
@@ -700,69 +725,148 @@ async function refreshRowMarketCaps(apiKey, rows, { skipBaseline = false } = {})
     symbol: r.symbol,
     name: r.name,
     cmcId: null,
-    marketCapUsd: null, // force a fresh CMC quote for every coin
+    cmcSlug: r.cmcSlug || null,
+    coingeckoId: r.coingeckoId || null,
+    marketCapUsd: null,
     cmcLogoUrl: null,
   }));
 
-  console.log(`[market] refreshing market caps from CMC for ${stubs.length} coins`);
-  await fillMissingMarketCapsFromCmc(apiKey, stubs);
+  console.log(`[market] CMC quotes for ${stubs.length} coins (verified → unverified)`);
+  await fillMarketCapsFromCmc(apiKey, stubs, { onlyMissing: false });
 
   const updatedAt = new Date().toISOString();
-  let filled = 0;
+  let fromCmc = 0;
   for (let i = 0; i < rows.length; i += 1) {
     const s = stubs[i];
     const mc = isMissingMarketCap(s.marketCapUsd) ? null : s.marketCapUsd;
     const price = Number(s.priceUsd);
-    if (mc != null) filled += 1;
-    rows[i] = {
-      ...rows[i],
-      marketCapUsd: mc,
-      marketCapUpdatedAt: updatedAt,
-      priceUsd: Number.isFinite(price) && price > 0 ? price : rows[i].priceUsd ?? null,
-    };
+    if (mc != null) {
+      rows[i].marketCapUsd = mc;
+      rows[i].marketCapUpdatedAt = updatedAt;
+      fromCmc += 1;
+    }
+    if (Number.isFinite(price) && price > 0) rows[i].priceUsd = price;
+    if (!rows[i].coingeckoId && s.coingeckoId) {
+      rows[i].coingeckoId = s.coingeckoId;
+    }
     delete rows[i].id;
     delete rows[i].rank;
     delete rows[i].marketCapSource;
     delete rows[i].marketCapUnverified;
+    delete rows[i].cmcLogoUrl;
+    delete rows[i].coingeckoImageUrl;
+  }
+
+  const stillMissing = rows.filter((r) => isMissingMarketCap(r.marketCapUsd));
+  if (stillMissing.length) {
+    console.log(
+      `[market] CoinGecko fallback for ${stillMissing.length} coins still missing mcap`
+    );
+    const cgWork = stillMissing.map((r) => ({
+      symbol: r.symbol,
+      name: r.name,
+      coingeckoId: r.coingeckoId || null,
+      marketCapUsd: r.marketCapUsd,
+      priceUsd: r.priceUsd,
+    }));
+    await fillMissingMarketCapsAndImagesFromCoingecko(cgWork);
+    const bySym = new Map(
+      cgWork.map((c) => [String(c.symbol || "").toLowerCase(), c])
+    );
+    let fromCg = 0;
+    for (const row of rows) {
+      const hit = bySym.get(String(row.symbol || "").toLowerCase());
+      if (!hit) continue;
+      if (isMissingMarketCap(row.marketCapUsd) && !isMissingMarketCap(hit.marketCapUsd)) {
+        row.marketCapUsd = hit.marketCapUsd;
+        row.marketCapUpdatedAt = updatedAt;
+        fromCg += 1;
+      }
+      if (!row.coingeckoId && hit.coingeckoId) row.coingeckoId = hit.coingeckoId;
+      if (
+        (row.priceUsd == null || !(Number(row.priceUsd) > 0)) &&
+        Number(hit.priceUsd) > 0
+      ) {
+        row.priceUsd = hit.priceUsd;
+      }
+    }
+    console.log(`[market] CoinGecko filled=${fromCg}`);
   }
 
   if (skipBaseline) {
-    console.log(`[market] skipping cmc-chart baselines (--skip/--force)`);
+    console.log(`[market] skipping baseline fill (--skip/--force)`);
   } else {
-    // Baseline day price (00:00 UTC): smallest CMC chart of 7d→1m→1y→all, then lerp.
+    // Prefer existing baseline → CMC chart lerp → CoinGecko chart lerp.
     const baselineStubs = rows.map((r) => ({
       symbol: r.symbol,
       name: r.name,
       cmcId: null,
-      priceBaselineUsd: null,
-      priceBaselineDate: null,
+      coingeckoId: r.coingeckoId || null,
+      priceBaselineUsd: Number(r.priceBaselineUsd) > 0 ? r.priceBaselineUsd : null,
+      priceBaselineDate: r.priceBaselineDate || null,
     }));
     await fillBaselinePricesFromCmcChart(baselineStubs, {
       date: PRICE_BASELINE_DATE,
-      force: true,
+      force: false,
     });
-    let baselineFilled = 0;
+    let fromCmcBase = 0;
     for (let i = 0; i < rows.length; i += 1) {
       const b = baselineStubs[i];
-      if (b.priceBaselineUsd != null) {
-        rows[i].priceBaselineUsd = b.priceBaselineUsd;
-        rows[i].priceBaselineDate = b.priceBaselineDate || PRICE_BASELINE_DATE;
-        baselineFilled += 1;
-      } else {
-        delete rows[i].priceBaselineUsd;
-        delete rows[i].priceBaselineDate;
+      if (Number(rows[i].priceBaselineUsd) > 0) continue;
+      if (!(Number(b.priceBaselineUsd) > 0)) continue;
+      rows[i].priceBaselineUsd = b.priceBaselineUsd;
+      rows[i].priceBaselineDate = b.priceBaselineDate || PRICE_BASELINE_DATE;
+      fromCmcBase += 1;
+    }
+
+    const still = [];
+    for (let i = 0; i < rows.length; i += 1) {
+      if (Number(rows[i].priceBaselineUsd) > 0) continue;
+      still.push({
+        row: rows[i],
+        stub: {
+          symbol: rows[i].symbol,
+          name: rows[i].name,
+          coingeckoId: rows[i].coingeckoId || baselineStubs[i].coingeckoId || null,
+          priceBaselineUsd: null,
+          priceBaselineDate: null,
+        },
+      });
+    }
+    let fromCgBase = 0;
+    if (still.length) {
+      console.log(
+        `[market] CoinGecko baseline fallback for ${still.length} coins`
+      );
+      await fillBaselinePricesFromCoingecko(
+        still.map((s) => s.stub),
+        { date: PRICE_BASELINE_DATE }
+      );
+      for (const { row, stub } of still) {
+        if (!(Number(stub.priceBaselineUsd) > 0)) continue;
+        row.priceBaselineUsd = stub.priceBaselineUsd;
+        row.priceBaselineDate = stub.priceBaselineDate || PRICE_BASELINE_DATE;
+        if (!row.coingeckoId && stub.coingeckoId) {
+          row.coingeckoId = stub.coingeckoId;
+        }
+        fromCgBase += 1;
       }
     }
+
+    const have = rows.filter((r) => Number(r.priceBaselineUsd) > 0).length;
     console.log(
-      `[market] baselines ${PRICE_BASELINE_DATE}: ${baselineFilled}/${rows.length}`
+      `[market] baselines ${PRICE_BASELINE_DATE}: ` +
+        `kept/existing + cmc_new=${fromCmcBase} cg_new=${fromCgBase} ` +
+        `have=${have}/${rows.length}`
     );
   }
 
+  const missing = rows.filter((r) => isMissingMarketCap(r.marketCapUsd)).length;
   console.log(
-    `[market] CMC caps written=${filled} missing=${stubs.length - filled}`
+    `[market] caps: cmc=${fromCmc} still_missing=${missing}`
   );
   await persistCoins(rows, "after marketcap refresh");
-  return filled;
+  return fromCmc;
 }
 
 function githubWorkItems(rows, forcedBySymbol) {
@@ -775,10 +879,13 @@ function githubWorkItems(rows, forcedBySymbol) {
       cmcId: null,
       coingeckoId: forced?.coingeckoId || r.coingeckoId || null,
       githubUrl: r.githubUrl || null,
+      githubCheckedAt: r.githubCheckedAt || null,
+      cmcLogoUrl: null,
     };
   });
 }
 
+/** Copy only missing fields from work → rows (never overwrite existing). */
 function applyGithubWork(rows, work) {
   const bySymbol = new Map(
     (work || [])
@@ -791,11 +898,15 @@ function applyGithubWork(rows, work) {
     const item = key ? bySymbol.get(key) : null;
     if (!item) continue;
     let changed = false;
-    if (item.githubUrl && rows[i].githubUrl !== item.githubUrl) {
+    if (!rows[i].githubUrl && item.githubUrl) {
       rows[i].githubUrl = item.githubUrl;
       changed = true;
     }
-    if (item.coingeckoId && rows[i].coingeckoId !== item.coingeckoId) {
+    if (!rows[i].githubCheckedAt && item.githubCheckedAt) {
+      rows[i].githubCheckedAt = item.githubCheckedAt;
+      changed = true;
+    }
+    if (!rows[i].coingeckoId && item.coingeckoId) {
       rows[i].coingeckoId = item.coingeckoId;
       changed = true;
     }
@@ -804,7 +915,7 @@ function applyGithubWork(rows, work) {
   return filled;
 }
 
-/** Fast CMC GitHub fill (batched). */
+/** Prefer existing github → CMC → (CoinGecko later). */
 async function backfillGithubFromCmc(apiKey, rows, forcedBySymbol) {
   const work = githubWorkItems(rows, forcedBySymbol);
   await fillMissingGithubFromCmc(apiKey, work);
@@ -815,6 +926,97 @@ async function backfillGithubFromCmc(apiKey, rows, forcedBySymbol) {
   );
   await persistCoins(rows, "after cmc github");
   return withGh;
+}
+
+/**
+ * Logos: keep existing file → CMC image → CoinGecko image.
+ * `listingBySymbol` may supply cmcLogoUrl from the CMC listings response.
+ */
+async function ensureLogos(apiKey, rows, listingBySymbol = null) {
+  await mkdir(LOGO_DIR, { recursive: true });
+  const need = [];
+  let existed = 0;
+  for (const row of rows) {
+    const outPath = logoPathFor(row.symbol);
+    if (await fileExists(outPath)) {
+      existed += 1;
+      continue;
+    }
+    need.push(row);
+  }
+  if (need.length === 0) {
+    console.log(`[logo] all ${existed} logos already on disk`);
+    return;
+  }
+  console.log(`[logo] missing=${need.length} (keeping ${existed} existing)`);
+
+  const work = need.map((r) => {
+    const key = String(r.symbol || "").toLowerCase();
+    const listed = listingBySymbol?.get(key);
+    return {
+      symbol: r.symbol,
+      name: r.name,
+      coingeckoId: r.coingeckoId || null,
+      cmcLogoUrl: listed?.cmcLogoUrl || null,
+      coingeckoImageUrl: null,
+    };
+  });
+
+  let fromCmcUrl = 0;
+  for (const item of work) {
+    if (!item.cmcLogoUrl) continue;
+    if (await downloadLogo(item.cmcLogoUrl, logoPathFor(item.symbol))) {
+      fromCmcUrl += 1;
+      item._haveLogo = true;
+    }
+  }
+
+  const still = work.filter((c) => !c._haveLogo);
+  if (still.length && apiKey) {
+    await fillMissingLogoUrlsFromCmc(apiKey, still);
+    for (const item of still) {
+      if (!item.cmcLogoUrl) continue;
+      if (await downloadLogo(item.cmcLogoUrl, logoPathFor(item.symbol))) {
+        fromCmcUrl += 1;
+        item._haveLogo = true;
+      }
+    }
+  }
+
+  const needCg = work.filter((c) => !c._haveLogo);
+  let fromCg = 0;
+  if (needCg.length) {
+    console.log(`[logo] CoinGecko fallback for ${needCg.length}`);
+    // marketCapUsd=1 so markets helper only fills images (mcap already "present").
+    const cgRefs = needCg.map((c) => ({
+      symbol: c.symbol,
+      name: c.name,
+      coingeckoId: c.coingeckoId || null,
+      marketCapUsd: 1,
+      coingeckoImageUrl: null,
+    }));
+    await fillMissingMarketCapsAndImagesFromCoingecko(cgRefs);
+    for (let i = 0; i < needCg.length; i += 1) {
+      if (cgRefs[i].coingeckoId && !needCg[i].coingeckoId) {
+        needCg[i].coingeckoId = cgRefs[i].coingeckoId;
+      }
+      const img = cgRefs[i].coingeckoImageUrl;
+      if (!img) continue;
+      if (await downloadLogo(img, logoPathFor(needCg[i].symbol))) fromCg += 1;
+    }
+    const bySym = new Map(
+      needCg
+        .filter((c) => c.coingeckoId)
+        .map((c) => [String(c.symbol).toLowerCase(), c.coingeckoId])
+    );
+    for (const row of rows) {
+      if (row.coingeckoId) continue;
+      const id = bySym.get(String(row.symbol || "").toLowerCase());
+      if (id) row.coingeckoId = id;
+    }
+  }
+
+  console.log(`[logo] downloaded cmc=${fromCmcUrl} coingecko=${fromCg}`);
 }
 
 /**
@@ -843,35 +1045,40 @@ async function appendMissingBuyMarkets(rows, marketsBySymbol) {
 /** Slow CoinGecko GitHub fill — run last, after market-cap sort is written. */
 async function backfillGithubFromCoingecko(rows, forcedBySymbol) {
   const work = githubWorkItems(rows, forcedBySymbol);
-  const missing = work.filter((c) => !c.githubUrl).length;
+  const missing = work.filter((c) => !c.githubUrl && !c.githubCheckedAt).length;
   if (missing === 0) {
-    console.log("[github] CoinGecko: nothing left to fill");
+    console.log("[github] CoinGecko: nothing left to fill (url or already checked)");
     return 0;
   }
   console.log(`[github] CoinGecko fallback for ${missing} coins (after sort)`);
-  await fillMissingGithubFromCoingecko(work);
+  let sinceFlush = 0;
+  await fillMissingGithubFromCoingecko(work, {
+    onChecked: async () => {
+      applyGithubWork(rows, work);
+      sinceFlush += 1;
+      // Persist often so Ctrl+C / 429 stop keeps "already checked" progress.
+      if (sinceFlush >= 10) {
+        sinceFlush = 0;
+        await persistCoins(rows, "coingecko github progress");
+      }
+    },
+  });
   const filled = applyGithubWork(rows, work);
   const withGh = rows.filter((r) => r.githubUrl).length;
+  const checked = rows.filter((r) => r.githubCheckedAt && !r.githubUrl).length;
   console.log(
-    `[github] CoinGecko wrote ${filled} new links; ${withGh}/${rows.length} coins have GitHub`
+    `[github] CoinGecko wrote ${filled} new links; ${withGh}/${rows.length} have GitHub; ${checked} checked-no-repo`
   );
   await persistCoins(rows, "after coingecko github");
   return filled;
 }
 
-/** Resolve CMC slug + CoinGecko id for coins not previously in coins.json. */
-async function resolveProfilesForNewCoins(rows, previousSet, forcedBySymbol) {
-  const onlySymbols = new Set(
-    rows
-      .map((r) => String(r?.symbol || "").toLowerCase())
-      .filter((key) => key && !previousSet.has(key))
-  );
-  if (onlySymbols.size === 0) {
-    console.log("[profile] no new coins");
-    return;
-  }
-  console.log(`[profile] ${onlySymbols.size} new coin(s)`);
-  await ensureProfileUrls(rows, { forcedBySymbol, onlySymbols });
+/**
+ * Prefer existing cmcSlug / coingeckoId. Resolve only when missing
+ * (new coins, or older rows that never got ids).
+ */
+async function resolveMissingProfiles(rows, forcedBySymbol) {
+  await ensureProfileUrls(rows, { forcedBySymbol });
 }
 
 async function main() {
@@ -982,7 +1189,6 @@ async function main() {
   await mkdir(LOGO_DIR, { recursive: true });
 
   const previousCoins = await readJson(paths.coins, []);
-  const previousSet = new Set(previousCoins.map((c) => c.symbol.toLowerCase()));
   const ai = await readJson(paths.ai, {});
   const marketsBySymbol = await readJson(paths.markets, {});
 
@@ -1041,46 +1247,45 @@ async function main() {
     rows = merged.map((coin) => {
       const key = String(coin.symbol).toLowerCase();
       const prev = prevBySymbol.get(key);
+      // Prefer existing profile / github / baseline from coins.json.
+      // Current price/mcap come from quotes next; charts only fill missing baselines.
       return buildCoinRow(
         {
           ...coin,
           githubUrl: prev?.githubUrl,
+          githubCheckedAt: prev?.githubCheckedAt,
           cmcSlug: prev?.cmcSlug,
           coingeckoId: prev?.coingeckoId,
+          priceBaselineUsd: prev?.priceBaselineUsd,
+          priceBaselineDate: prev?.priceBaselineDate,
         },
-        { statuses: statusesForBuild(prev, ai[key] || null) }
+        {
+          statuses: statusesForBuild(prev, ai[key] || null),
+          marketCapUpdatedAt: prev?.marketCapUpdatedAt || null,
+        }
       );
     });
     await persistCoins(rows, "after cmc");
-
-    for (let i = 0; i < merged.length; i += 1) {
-      const coin = merged[i];
-      const key = coin.symbol.toLowerCase();
-      const prev = prevBySymbol.get(key);
-      // Keep this row's own github/profile fields (rows stay in merged order).
-      rows[i] = buildCoinRow(
-        {
-          ...coin,
-          githubUrl: rows[i]?.githubUrl || prev?.githubUrl,
-          cmcSlug: rows[i]?.cmcSlug || prev?.cmcSlug,
-          coingeckoId: rows[i]?.coingeckoId || prev?.coingeckoId,
-        },
-        { statuses: statusesForBuild(rows[i] || prev, ai[key] || null) }
-      );
-      await downloadLogoIfMissing(
-        coin.cmcLogoUrl,
-        path.join(LOGO_DIR, `${coin.symbol.toLowerCase()}.png`)
-      );
-    }
-    await persistCoins(rows, "after logos");
   }
 
-  // New listings only: resolve CMC slug + CoinGecko id by ticker / full name.
-  await resolveProfilesForNewCoins(rows, previousSet, forcedBySymbol);
+  const listingBySymbol = new Map(
+    (merged || [])
+      .filter((c) => c?.symbol)
+      .map((c) => [String(c.symbol).toLowerCase(), c])
+  );
 
-  // Always: CMC market caps + CMC GitHub — independent of --skip.
+  // Prefer existing cmcSlug/coingeckoId; resolve only gaps.
+  await resolveMissingProfiles(rows, forcedBySymbol);
+
+  // Logos: existing file → CMC → CoinGecko.
+  await ensureLogos(CMC_API_KEY, rows, listingBySymbol);
+  await persistCoins(rows, "after logos");
+
+  // Market caps: CMC verified → CMC unverified → CoinGecko.
   // CMC chart baselines only on a full run (not --skip / --force).
   await refreshRowMarketCaps(CMC_API_KEY, rows, { skipBaseline: skipMarkets });
+
+  // GitHub: existing → CMC → (CoinGecko later, after AI).
   await backfillGithubFromCmc(CMC_API_KEY, rows, forcedBySymbol);
   // --skip / --force: reuse markets.json; do not scrape exchanges.
   if (!skipMarkets) {
@@ -1107,18 +1312,17 @@ async function main() {
 
   // AI order: coins from coins-forced.json first, then the rest.
   const forcedKeys = new Set(forcedBySymbol.keys());
-  const withIndex = merged.map((coin, index) => ({ coin, index }));
-  const forcedFirst = withIndex.filter(({ coin }) =>
+  const forcedFirst = merged.filter((coin) =>
     forcedKeys.has(coin.symbol.toLowerCase())
   );
   let aiOrder = [
     ...forcedFirst,
-    ...withIndex.filter(({ coin }) => !forcedKeys.has(coin.symbol.toLowerCase())),
+    ...merged.filter((coin) => !forcedKeys.has(coin.symbol.toLowerCase())),
   ];
 
   if (forceTicker) {
     aiOrder = aiOrder.filter(
-      ({ coin }) => coin.symbol.toUpperCase() === forceTicker
+      (coin) => coin.symbol.toUpperCase() === forceTicker
     );
     if (aiOrder.length === 0) {
       throw new Error(
@@ -1128,51 +1332,70 @@ async function main() {
     console.log(`[ai] force-checking ${forceTicker} only`);
   } else {
     console.log(
-      `[ai] starting checks for ${aiOrder.length} coins (forced first: ${forcedFirst.length})`
+      `[ai] scanning ${aiOrder.length} coins for AI work ` +
+        `(forced first: ${forcedFirst.length})`
     );
   }
 
   const jobs = [];
   let skippedByFlag = 0;
   let skippedFresh = 0;
+  let skippedBelowRank = 0;
   for (let step = 0; step < aiOrder.length; step += 1) {
-    const { coin, index: i } = aiOrder[step];
-    const n = `${step + 1}/${aiOrder.length}`;
+    const coin = aiOrder[step];
+    const scanN = `${step + 1}/${aiOrder.length}`;
     const key = coin.symbol.toLowerCase();
-    const wasPresentBefore = previousSet.has(key);
     const cached = ai[key];
     const ttl = ttlDays(coin);
+    const eligible = forceTicker || isAiRankEligible(coin);
 
+    // Rank > 200: no AI until they enter top 200 (forced / --force always ok).
+    // Once eligible: first check, then 30d (≤200) / 7d (≤50) refresh.
     const stale = isStale(cached?.lastCheckedAt, ttl);
     const plannedSoon = nearPlannedDate(cached);
     const unchecked = needsFirstAiCheck(cached);
     const needAi = forceTicker
       ? true
-      : unchecked || !wasPresentBefore || stale || plannedSoon;
-    // --skip never bypasses coins that still say "No AI check yet."
-    const skipByFlag = !forceTicker && !unchecked && step < skip;
+      : eligible && (unchecked || stale || plannedSoon);
+    // --skip never bypasses eligible coins that still say "No AI check yet."
+    const skipByFlag = !forceTicker && eligible && !unchecked && step < skip;
 
     if (needAi && !skipByFlag) {
-      jobs.push({ coin, i, n, key });
+      jobs.push({ coin, key });
       continue;
     }
 
     aiSkipped += 1;
-    if (skipByFlag) skippedByFlag += 1;
-    else skippedFresh += 1;
-    const reason = skipByFlag ? "--skip" : "ai fresh";
+    let reason = "ai fresh";
+    if (skipByFlag) {
+      skippedByFlag += 1;
+      reason = "--skip";
+    } else if (!eligible) {
+      skippedBelowRank += 1;
+      reason = "rank>200";
+    } else {
+      skippedFresh += 1;
+    }
     // Progress every `--jobs` skips (never a hardcoded ×10).
     if (aiSkipped === 1 || aiSkipped % concurrency === 0) {
-      console.log(`[ai] ${n} ${coin.symbol} skip (${reason})`);
+      console.log(`[ai] ${scanN} ${coin.symbol} skip (${reason})`);
     }
-    // TTL still fresh: leave coins.json lean fields untouched.
+    // TTL still fresh / below rank gate: leave coins.json lean fields untouched.
   }
 
   const batchSize = Math.max(1, concurrency);
   const batchCount = Math.ceil(jobs.length / batchSize) || 0;
+  for (let j = 0; j < jobs.length; j += 1) {
+    jobs[j].n = `${j + 1}/${jobs.length}`;
+  }
+  const queueSymbols = jobs.map(({ coin }) => coin.symbol);
   console.log(
-    `[ai] skipped=${aiSkipped} (--skip=${skippedByFlag}, ai fresh=${skippedFresh}); ` +
-      `queue=${jobs.length} jobs=${batchSize} batches=${batchCount}`
+    `[ai] will check ${jobs.length} ticker(s) with AI` +
+      (queueSymbols.length ? `: ${queueSymbols.join(", ")}` : "")
+  );
+  console.log(
+    `[ai] skipped=${aiSkipped} (--skip=${skippedByFlag}, ai fresh=${skippedFresh}, ` +
+      `rank>200=${skippedBelowRank}); concurrency=${batchSize} batches=${batchCount}`
   );
 
   const applyStatuses = (symbol, key, statuses, saveToAi) => {
@@ -1191,14 +1414,15 @@ async function main() {
     if (fatalAiError) break;
     const batch = jobs.slice(offset, offset + batchSize);
     console.log(
-      `[ai] batch ${flushBatch + 1}/${batchCount} starting ${batch.length} chats`
+      `[ai] batch ${flushBatch + 1}/${batchCount} analyzing ` +
+        `${batch.map(({ coin }) => coin.symbol).join(", ")}`
     );
 
     await Promise.all(
       batch.map(async (job) => {
         if (fatalAiError) return;
-        const { coin, i, n, key } = job;
-        console.log(`[ai] ${n} ${coin.symbol} checking…`);
+        const { coin, n, key } = job;
+        console.log(`[ai] ${n} ${coin.symbol} analyzing…`);
         let statuses = ai[key];
         try {
           statuses = await analyzeCoinWithXai(XAI_API_KEY, coin, todayIso, {
