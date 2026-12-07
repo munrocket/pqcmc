@@ -1,5 +1,4 @@
 const PAGE_SIZE = 100;
-const GITHUB_REPO = "munrocket/pqcmc";
 const CACHE_V = document.documentElement.dataset.cache || "0";
 
 function assetUrl(path) {
@@ -14,7 +13,6 @@ const SORT_KEYS = new Set([
   "transactions",
   "priceTrend",
   "github",
-  "lastChecked",
 ]);
 /** URL short names (th-short); `$` → `price` for a clean query value. */
 const SORT_URL = {
@@ -25,7 +23,6 @@ const SORT_URL = {
   transactions: "tx",
   priceTrend: "price",
   github: "gh",
-  lastChecked: "upd",
 };
 const SORT_FROM_URL = Object.fromEntries(
   Object.entries(SORT_URL).map(([key, short]) => [short, key])
@@ -126,7 +123,7 @@ function pageFromRangeLabel(label) {
 }
 
 function defaultSortDir(key) {
-  if (key === "coin" || key === "lastChecked") return "asc";
+  if (key === "coin") return "asc";
   if (key === "signatures" || key === "addresses" || key === "transactions") {
     return "asc";
   }
@@ -164,7 +161,7 @@ function priceTrend(coin) {
       arrow: "→",
       cls: "trend-flat",
       pct,
-      label: `About unchanged since Dec 3 (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)`,
+      label: `Flat since Dec 3 (${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%)`,
     };
   }
   if (pct > 0) {
@@ -189,20 +186,27 @@ function priceTrend(coin) {
 function priceTrendDetail(coin) {
   const t = priceTrend(coin);
   const baseDate = coin?.priceBaselineDate || "2026-12-03";
+  const baseLabel = formatDate(baseDate);
   if (t.pct == null) {
     return {
       title: "Price Δ",
       result: "No Dec 3 baseline",
-      why: "Missing a 00:00 UTC Dec 3 price for this coin.",
+      why: `Missing a 00:00 UTC ${baseLabel} price for this coin. The arrow is change since tracker start.`,
       sources: [],
       checked: "",
     };
   }
   const sign = t.pct >= 0 ? "+" : "";
+  const now = formatUsdPrice(coin.priceUsd);
+  const then = formatUsdPrice(coin.priceBaselineUsd);
+  const flatNote =
+    t.kind === "flat"
+      ? ` Moves within ±${PRICE_FLAT_PCT}% count as flat.`
+      : ` Flat means within ±${PRICE_FLAT_PCT}%.`;
   return {
     title: "Price Δ",
     result: t.label,
-    why: `${formatUsdPrice(coin.priceUsd)} now vs ${formatUsdPrice(coin.priceBaselineUsd)} at 00:00 UTC ${baseDate} (${sign}${t.pct.toFixed(2)}%).`,
+    why: `${now} now vs ${then} at 00:00 UTC ${baseLabel} (${sign}${t.pct.toFixed(2)}%).${flatNote}`,
     sources: [],
     checked: "",
   };
@@ -271,11 +275,12 @@ function writeUrlState() {
 
 function formatCap(value) {
   if (value == null || !Number.isFinite(Number(value))) return "—";
+  const mobile = window.matchMedia("(max-width: 820px)").matches;
   return new Intl.NumberFormat("en-US", {
     style: "currency",
     currency: "USD",
     notation: "compact",
-    maximumFractionDigits: 2,
+    maximumFractionDigits: mobile ? 1 : 2,
   }).format(value);
 }
 
@@ -345,11 +350,6 @@ function coinStatus(coin, field) {
   };
 }
 
-function coinLastChecked(coin) {
-  const key = coinKey(coin);
-  return state.ai?.[key]?.lastCheckedAt || coin?.lastCheckedAt || null;
-}
-
 function exchangeLabel(shortname) {
   return state.exchanges[shortname]?.name || shortname;
 }
@@ -410,37 +410,6 @@ function marketsDetail(coin) {
     result: labels.join(", "),
     why: "",
     sources: list.map((slug) => exchangeUrl(slug)).filter(Boolean),
-    checked: "",
-  };
-}
-
-function forceIssueUrl(coin) {
-  const sym = String(coin.symbol || "").toUpperCase();
-  const title = `Force recheck: ${sym}`;
-  const body = [
-    `Please re-run the AI check for **${sym}** (${coin.name}).`,
-    "",
-    "```bash",
-    `node scripts/update.mjs --force=${sym}`,
-    "```",
-    "",
-    "Reason:",
-    "- <fill gap>",
-    "- <fill gap>",
-    "- <fill gap>",
-    "",
-  ].join("\n");
-  const params = new URLSearchParams({ title, body });
-  return `https://github.com/${GITHUB_REPO}/issues/new?${params.toString()}`;
-}
-
-function forceDetail(coin) {
-  const sym = String(coin.symbol || "").toUpperCase();
-  return {
-    title: "Request recheck",
-    result: `Open a GitHub issue for ${sym}`,
-    why: `Suggests: node scripts/update.mjs --force=${sym}`,
-    sources: [],
     checked: "",
   };
 }
@@ -522,18 +491,26 @@ function escapeHtml(value) {
     .replace(/>/g, "&gt;");
 }
 
-function truncateText(value, max = 160) {
+function truncateText(value, max = 420) {
   const text = String(value || "").replace(/\s+/g, " ").trim();
   if (text.length <= max) return text;
   return `${text.slice(0, max - 1).trim()}…`;
 }
 
+const STATUS_FIELD_BLURB = {
+  Signatures: "Can ownership proofs resist a quantum computer?",
+  Addresses: "Are wallet/account formats based on post-quantum keys?",
+  Transactions: "Do on-chain spends verify with post-quantum crypto?",
+};
+
 function statusDetail(label, statusObj) {
+  const lead = STATUS_FIELD_BLURB[label] || "";
   if (isUnchecked(statusObj)) {
     return {
       title: label,
       result: "Not checked yet",
-      why: "",
+      lead,
+      why: "AI has not reviewed this coin yet.",
       sources: [],
       checked: "",
     };
@@ -547,8 +524,9 @@ function statusDetail(label, statusObj) {
   return {
     title: label,
     result,
-    why: truncateText(statusObj.nore || "", 160),
-    sources: (statusObj.sources || []).filter(Boolean).slice(0, 3),
+    lead,
+    why: truncateText(statusObj.nore || "", 420),
+    sources: (statusObj.sources || []).filter(Boolean).slice(0, 6),
     checked: statusObj.checkedAt ? formatDate(statusObj.checkedAt) : "",
   };
 }
@@ -556,6 +534,7 @@ function statusDetail(label, statusObj) {
 function statusAriaLabel(label, statusObj) {
   const d = statusDetail(label, statusObj);
   const parts = [`${d.title}: ${d.result}`];
+  if (d.lead) parts.push(d.lead);
   if (d.why) parts.push(d.why);
   return parts.join(". ");
 }
@@ -575,6 +554,7 @@ function detailHtml(detail) {
   return `
     <p class="detail-kicker">${escapeHtml(detail.title)}</p>
     <p class="detail-result">${escapeHtml(detail.result)}</p>
+    ${detail.lead ? `<p class="detail-lead">${escapeHtml(detail.lead)}</p>` : ""}
     ${detail.why ? `<p class="detail-why">${escapeHtml(detail.why)}</p>` : ""}
     ${
       sourceLinks
@@ -669,10 +649,6 @@ function compareCoins(a, b, sortKey, sortDir) {
     const bFull = isFullyGreen(b) ? 0 : 1;
     if (aFull !== bFull) cmp = aFull - bFull;
     else cmp = ((a.githubUrl ? 1 : 0) - (b.githubUrl ? 1 : 0)) * dir;
-  } else if (sortKey === "lastChecked") {
-    const at = coinLastChecked(a) ? Date.parse(coinLastChecked(a)) : 0;
-    const bt = coinLastChecked(b) ? Date.parse(coinLastChecked(b)) : 0;
-    cmp = (at - bt) * dir;
   }
 
   if (cmp !== 0) return cmp;
@@ -825,19 +801,11 @@ function render() {
     const buyAttrs = firstBuyUrl
       ? ` data-buy-url="${escapeAttr(firstBuyUrl)}" data-detail-kind="markets" data-symbol="${escapeAttr(symKey)}" role="link" tabindex="0" aria-label="${escapeAttr(`${coin.name} market cap`)}"`
       : ` data-detail-kind="markets" data-symbol="${escapeAttr(symKey)}" tabindex="0" aria-label="${escapeAttr(`${coin.name} market cap`)}"`;
-    const checkedAt = coinLastChecked(coin);
-    const checkedFull = formatDate(checkedAt);
-    const checkedShort = formatDateShort(checkedAt);
-    const force = forceDetail(coin);
     const capText = formatCap(coin.marketCapUsd);
     const capCell =
       capText === "—"
         ? `<span class="cell-na" aria-label="No market cap">—</span>`
         : `<span class="market-cap ${buyCls}"${buyAttrs}>${capText}</span>`;
-    const updatedCell =
-      checkedFull === "—"
-        ? `<span class="cell-na" aria-label="Not updated yet">—</span>`
-        : `<a class="checked-link detail-trigger" href="${escapeAttr(forceIssueUrl(coin))}" target="_blank" rel="noreferrer noopener" data-detail='${escapeAttr(JSON.stringify(force))}' aria-label="${escapeAttr(`Last updated ${checkedFull}. ${force.result}`)}">${dualText(checkedFull, checkedShort)}</a>`;
     tr.innerHTML = `
       <td>
         <span class="coin-cell">
@@ -855,7 +823,6 @@ function render() {
         return `<button type="button" class="price-trend detail-trigger ${t.cls}" data-detail='${escapeAttr(JSON.stringify(detail))}' aria-label="${escapeAttr(detail.result)}. ${escapeAttr(detail.why || "")}">${t.arrow}</button>`;
       })()}</td>
       <td class="github-cell">${ghCell}</td>
-      <td class="updated-cell">${updatedCell}</td>
     `;
     body.appendChild(tr);
   }
@@ -1042,20 +1009,31 @@ function closeDetailDialog() {
   else dialog.removeAttribute("open");
 }
 
+/** Tip target for a pointer event: the trigger itself, or the one inside the same table cell. */
+function detailTriggerFromEvent(target) {
+  if (!target?.closest) return null;
+  const direct = target.closest(".detail-trigger");
+  if (direct) return direct;
+  const td = target.closest("#coinsTable td");
+  if (!td) return null;
+  return td.querySelector(".detail-trigger");
+}
+
 function bindDetails() {
   const tip = document.getElementById("tip");
   const backdrop = document.getElementById("tipBackdrop");
   const dialog = document.getElementById("detailDialog");
   const closeBtn = document.getElementById("detailDialogClose");
 
-  // Desktop hover: delay, then floating tip.
+  // Desktop hover: delay, then floating tip (whole cell, not only text).
   document.addEventListener("pointerover", (e) => {
     // Pull markets on first market-cap hover (buy links after load).
     if (e.target.closest?.('[data-detail-kind="markets"]')) ensureMarkets();
     if (tipFrozen || isCoarsePointer()) return;
     if (e.pointerType === "touch" || e.pointerType === "pen") return;
-    const el = e.target.closest?.(".detail-trigger");
+    const el = detailTriggerFromEvent(e.target);
     if (!el) return;
+    if (el === tipAnchor) return;
     tipAnchor = el;
     tipPoint = { x: e.clientX, y: e.clientY };
     clearTimeout(tipTimer);
@@ -1083,7 +1061,7 @@ function bindDetails() {
       return;
     }
     if (isCoarsePointer() || !tip || tip.hidden) return;
-    const el = e.target.closest?.(".detail-trigger");
+    const el = detailTriggerFromEvent(e.target);
     if (!el || el !== tipAnchor) return;
     tipPoint = { x: e.clientX, y: e.clientY };
     placeTip(tip, e.clientX, e.clientY);
@@ -1091,9 +1069,9 @@ function bindDetails() {
 
   document.addEventListener("pointerout", (e) => {
     if (tipFrozen || isCoarsePointer()) return;
-    const el = e.target.closest?.(".detail-trigger");
+    const el = detailTriggerFromEvent(e.target);
     if (!el || el !== tipAnchor) return;
-    const next = e.relatedTarget?.closest?.(".detail-trigger");
+    const next = detailTriggerFromEvent(e.relatedTarget);
     if (next === el) return;
     hideTip();
   });
@@ -1106,7 +1084,7 @@ function bindDetails() {
       if (e.pointerType !== "touch" && e.pointerType !== "pen" && !isCoarsePointer()) {
         return;
       }
-      const el = e.target.closest?.(".detail-trigger");
+      const el = detailTriggerFromEvent(e.target);
       if (!el) return;
       const detailPromise = resolveDetail(el);
       tipPress = {
@@ -1164,7 +1142,7 @@ function bindDetails() {
         return;
       }
 
-      const el = e.target.closest?.(".detail-trigger");
+      const el = detailTriggerFromEvent(e.target);
       if (!el) return;
       if (isCoarsePointer() || e.pointerType === "touch" || e.pointerType === "pen") {
         // Mobile click after pointerup freeze — swallow activation.

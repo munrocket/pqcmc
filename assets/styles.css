@@ -575,7 +575,6 @@ td {
 #coinsTable .market-cap,
 #coinsTable .market-buy,
 #coinsTable .repo-star,
-#coinsTable .checked-link,
 #coinsTable .meta,
 #coinsTable .trend-na,
 #coinsTable .cell-na {
@@ -583,7 +582,6 @@ td {
 }
 
 #coinsTable .market-buy:hover,
-#coinsTable .checked-link:hover,
 #coinsTable .repo-star:hover {
   color: #27272a;
 }
@@ -716,11 +714,6 @@ tr:hover td {
   color: inherit;
 }
 
-.updated-cell .checked-link {
-  display: inline-flex;
-  justify-content: center;
-}
-
 html.tip-scroll-lock,
 body.tip-scroll-lock {
   overflow: hidden;
@@ -749,7 +742,7 @@ body.tip-scroll-lock {
 .tip {
   position: fixed;
   z-index: 1000;
-  width: min(20rem, calc(100vw - 1.5rem));
+  width: min(24rem, calc(100vw - 1.5rem));
   padding: 0.7rem 0.8rem;
   border: 1px solid #2a2a2a;
   border-radius: 10px;
@@ -805,6 +798,14 @@ body.tip-scroll-lock {
   margin: 0 0 0.45rem;
   font-size: 0.95rem;
   font-weight: 700;
+}
+
+.tip .detail-lead,
+.detail-dialog .detail-lead {
+  margin: 0 0 0.4rem;
+  color: #a3a3a3;
+  font-size: 0.78rem;
+  font-style: italic;
 }
 
 .tip .detail-why,
@@ -939,8 +940,7 @@ body.tip-scroll-lock {
 
 .col-center,
 .github-cell,
-.trend-cell,
-.updated-cell {
+.trend-cell {
   text-align: center;
 }
 
@@ -951,9 +951,9 @@ body.tip-scroll-lock {
 }
 
 #coinsTable th.col-center:last-child,
-#coinsTable td.updated-cell {
+#coinsTable td.github-cell {
   padding-left: 0.55rem;
-  padding-right: 0.55rem;
+  padding-right: 0.95rem;
 }
 
 .price-trend {
@@ -1034,16 +1034,6 @@ body.tip-scroll-lock {
   color: #1d4ed8;
 }
 
-.checked-link {
-  color: var(--muted);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.checked-link:hover {
-  color: var(--text);
-}
-
 .repo-star {
   color: #94a3b8;
   text-decoration: none;
@@ -1095,15 +1085,13 @@ body.tip-scroll-lock {
   td *,
   .detail-trigger,
   .status,
-  .coin-name,
-  .checked-link {
+  .coin-name {
     -webkit-user-select: none;
     user-select: none;
     -webkit-touch-callout: none;
   }
 
   .header-inner,
-  main,
   .footer-inner {
     padding-left: max(0.75rem, env(safe-area-inset-left));
     padding-right: max(0.75rem, env(safe-area-inset-right));
@@ -1197,16 +1185,36 @@ body.tip-scroll-lock {
     width: 0;
   }
 
+  main {
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
   .table-wrap {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior-x: contain;
     overflow-x: auto;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    width: 100%;
+  }
+
+  #pagerBottom {
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+    padding-right: max(0.75rem, env(safe-area-inset-right));
   }
 
   th,
   td {
     padding: 0.4rem 0.32rem;
     font-size: 0.78rem;
+  }
+
+  #coinsTable th:first-child,
+  #coinsTable td:first-child {
+    padding-left: 0.75rem;
   }
 
   /* Center cols 3–8; keep Coin (1) and Market Cap (2) left-aligned. */
@@ -1216,12 +1224,12 @@ body.tip-scroll-lock {
   }
 
   th:last-child:not(.col-center),
-  td:last-child:not(.updated-cell) {
+  td:last-child:not(.github-cell) {
     padding-right: 0.85rem;
   }
 
   #coinsTable th.col-center,
-  #coinsTable td.updated-cell {
+  #coinsTable td.github-cell {
     padding-left: 0.32rem;
     padding-right: 0.32rem;
   }
