@@ -340,6 +340,17 @@
     "mexc",
     "crypto-com-exchange"
   ],
+  "ali": [
+    "gate",
+    "crypto-com-exchange",
+    "bingx",
+    "mexc",
+    "gemini",
+    "poloniex",
+    "hitbtc",
+    "idax-exchange",
+    "changenow"
+  ],
   "allo": [
     "binance",
     "coinbase-exchange",
@@ -2096,6 +2107,18 @@
     "bingx",
     "binance-tr"
   ],
+  "dos": [
+    "upbit",
+    "okx",
+    "binance-alpha",
+    "bitget",
+    "gate",
+    "mexc",
+    "htx",
+    "bithumb",
+    "lbank",
+    "bingx"
+  ],
   "dot": [
     "binance",
     "coinbase-exchange",
@@ -2435,6 +2458,18 @@
     "biconomy",
     "whitebit",
     "picol"
+  ],
+  "f": [
+    "binance",
+    "upbit",
+    "bybit",
+    "bitget",
+    "mexc",
+    "htx",
+    "lbank",
+    "bithumb",
+    "toobit",
+    "binance-tr"
   ],
   "fai": [
     "coinbase-exchange",
@@ -3460,6 +3495,18 @@
     "mexc",
     "bithumb",
     "bitfinex"
+  ],
+  "kaio": [
+    "coinbase-exchange",
+    "bitget",
+    "gate",
+    "mexc",
+    "ourbit",
+    "toobit",
+    "echobit",
+    "kcex",
+    "biconomy",
+    "orangex"
   ],
   "kaito": [
     "binance",
@@ -4805,6 +4852,18 @@
     "crypto-com-exchange",
     "bingx"
   ],
+  "order": [
+    "upbit",
+    "bybit",
+    "bitget",
+    "gate",
+    "kucoin",
+    "mexc",
+    "htx",
+    "lbank",
+    "bithumb",
+    "ourbit"
+  ],
   "ordi": [
     "binance",
     "okx",
@@ -4978,6 +5037,18 @@
     "kraken",
     "bingx",
     "bithumb"
+  ],
+  "pippin": [
+    "gate",
+    "binance-alpha",
+    "mexc",
+    "bingx",
+    "lbank",
+    "toobit",
+    "xt",
+    "ourbit",
+    "bitunix",
+    "biconomy"
   ],
   "plume": [
     "binance",
@@ -5220,6 +5291,18 @@
   "qanx": [
     "gate",
     "icrypex"
+  ],
+  "qi": [
+    "binance",
+    "coinbase-exchange",
+    "kucoin",
+    "lbank",
+    "kraken",
+    "ourbit",
+    "coinw",
+    "mgbx",
+    "biconomy",
+    "weex"
   ],
   "qie": [
     "mexc",
