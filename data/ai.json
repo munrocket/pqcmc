@@ -25538,45 +25538,45 @@
   },
   "abt": {
     "signatures": {
-      "status": "yes",
-      "nore": "Mainnet v1.33.12 activated dual-track NIST ML-DSA-65 and SLH-DSA-SHA2-128s on 2026-12-05; not from genesis (legacy Ed25519/secp256k1 remain until opt-in migration). Wallet rollout still in progress.",
-      "checkedAt": "2026-12-05T22:04:06.905Z",
+      "status": "no",
+      "nore": "Mainnet verifies ML-DSA-65 and SLH-DSA-SHA2-128s since 2026-12-05, but Ed25519, secp256k1, and P-256 remain valid production types, including default validator keys. Not from genesis; no date to retire classical signatures.",
+      "checkedAt": "2026-12-07T13:40:42.616Z",
       "sources": [
         "https://www.arcblock.io/en/articles/arcblock-main-chain-opens-post-quantum-era/",
-        "https://explorer.arcblock.io/main/transactions/A4301FF03B6B1025744023DCE9BC3F5D9687845610A492998B6F1D2254E8897C",
-        "https://x.com/ArcBlock_io/status/2129072241887604758",
-        "https://x.com/ArcBlock_io/status/2129153847599988882",
+        "https://explorer.arcblock.io/pqc-lab",
+        "https://github.com/lamps-wg/draft-composite-sigs/blob/main/draft-ietf-lamps-pq-composite-sigs.md",
+        "https://www.arcblock.io/en/pqc/",
         "https://www.arcblock.io/en/articles/why-arcblock-chose-ml-dsa-65-and-slh-dsa-dual-track/",
-        "https://www.arcblock.io/en/articles/passkey-account-guard-inbox-and-agent-firewall/"
+        "https://x.com/ArcBlock_io/status/2128733390971257175"
       ]
     },
     "addresses": {
-      "status": "yes",
-      "nore": "Production did:abt accounts now use ML-DSA-65 (KeyType 4) and SLH-DSA (KeyType 5) with SHA3 pubkey-hash addresses; Ed25519-to-ML-DSA migration preserves continuity via migratedTo. Not PQ from genesis.",
-      "checkedAt": "2026-12-05T22:04:06.905Z",
+      "status": "no",
+      "nore": "did:abt addresses remain SHA3-256 hashes of the public key with a KeyType header. No announced replacement of hash addresses by a post-quantum address scheme.",
+      "checkedAt": "2026-12-07T13:40:42.616Z",
       "sources": [
-        "https://explorer.arcblock.io/main/accounts/z1u5tbQcATcY6Fj2mc9LeXVqWSyDnjqY7YBN",
+        "https://explorer.arcblock.io/pqc-lab",
+        "https://github.com/ArcBlock/abt-did-spec",
+        "https://github.com/lamps-wg/draft-composite-sigs/blob/main/draft-ietf-lamps-pq-composite-sigs.md",
+        "https://www.arcblock.io/en/pqc/",
         "https://www.arcblock.io/en/articles/why-arcblock-chose-ml-dsa-65-and-slh-dsa-dual-track/",
-        "https://x.com/ArcBlock_io/status/2129072241887604758",
-        "https://x.com/ArcBlock_io/status/2129153847599988882",
-        "https://www.arcblock.io/en/articles/passkey-account-guard-inbox-and-agent-firewall/",
-        "https://github.com/tink-crypto/tink-java/blob/027b4cddf8d158ac53ba8e42a682a03024c8518d/proto/ml_dsa.proto"
+        "https://x.com/ArcBlock_io/status/2128733390971257175"
       ]
     },
     "transactions": {
-      "status": "yes",
-      "nore": "Live mainnet transfers, asset mints, and AccountMigrateTx are signed and verified with ML-DSA-65 and SLH-DSA as of 2026-12-05. Historical transactions remain classical.",
-      "checkedAt": "2026-12-05T22:04:06.905Z",
+      "status": "no",
+      "nore": "Some mainnet transfers are ML-DSA-65 signed since 2026-12-05, but classical transfers remain valid and consensus finality still uses Ed25519 votes. No date for post-quantum transaction finality.",
+      "checkedAt": "2026-12-07T13:40:42.616Z",
       "sources": [
-        "https://www.arcblock.io/en/articles/arcblock-main-chain-opens-post-quantum-era/",
-        "https://explorer.arcblock.io/main/transactions/9F6598BA20EE9BFC7FD23BAFE53D0F0B1435FDA9762CA415FAFC21A58F985404",
-        "https://x.com/ArcBlock_io/status/2129072241887604758",
-        "https://x.com/ArcBlock_io/status/2129153847599988882",
+        "https://explorer.arcblock.io/main/transactions",
+        "https://www.arcblock.io/en/articles/verifiable-single-sequencer-and-hotstuff-finality/",
+        "https://github.com/lamps-wg/draft-composite-sigs/blob/main/draft-ietf-lamps-pq-composite-sigs.md",
+        "https://www.arcblock.io/en/pqc/",
         "https://www.arcblock.io/en/articles/why-arcblock-chose-ml-dsa-65-and-slh-dsa-dual-track/",
-        "https://www.arcblock.io/en/articles/passkey-account-guard-inbox-and-agent-firewall/"
+        "https://x.com/ArcBlock_io/status/2128733390971257175"
       ]
     },
-    "lastCheckedAt": "2026-12-05T22:04:06.905Z"
+    "lastCheckedAt": "2026-12-07T13:40:42.616Z"
   },
   "melania": {
     "signatures": {

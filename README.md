@@ -14,7 +14,7 @@ Status rendering:
 
 ## How updates work
 
-A daily GitHub Action runs `scripts/update-data.mjs` and updates generated artifacts:
+A daily GitHub Action runs `scripts/update.mjs` and updates generated artifacts:
 - `data/coins.json` — lean listing (`signatures` / `addresses` / `transactions` as `yes`|`no`|`YYYY-MM-DD` planned)
 - `data/ai.json` — AI detail keyed by symbol (why, sources, planned dates; loaded on tip open)
 - `data/markets.json` — exchange shortnames keyed by symbol (loaded on market-cap interaction)
@@ -42,7 +42,7 @@ TTL rules (`nForced` = size of forced list; listing fetch is `800 − nForced + 
 AI runner is token hungry and script time consuming:
 - check script on one coin befor full update
 
-## Flags update-data.mjs
+## Flags update.mjs
 * --force=TICKER, force only one ticker (must already be in coins.json / coins-forced.json)
 * --check=TICKER [--name="Full Name"], one-off AI check for any project (prints result, writes `data/ai.json` only; does not add to the site list)
 * --no-ai, for development update witout ai

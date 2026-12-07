@@ -31,8 +31,8 @@ jobs:
           CMC_API_KEY: ${{ secrets.CMC_API_KEY }}
           XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
           INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
-        run: node scripts/update-data.mjs
-        # update-data.mjs auto-runs scripts/before-deploy.mjs (sitemap + IndexNow)
+        run: node scripts/update.mjs
+        # update.mjs auto-runs scripts/before-deploy.mjs (sitemap + IndexNow)
 
       - name: Commit generated changes
         run: |

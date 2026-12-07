@@ -324,18 +324,23 @@ function parseLeanStatus(value, lastCheckedAt) {
 }
 
 /**
- * Table/sort use lean coins.json (instant planned dates).
- * When ai.json is loaded, merge why/sources for tips — keep lean yes/no/date for display.
+ * ai.json is the source of truth for PQ status / planned dates / rationale.
+ * Lean coins.json is only a fast fallback before ai.json finishes loading.
  */
 function coinStatus(coin, field) {
   const lean = parseLeanStatus(coin?.[field], coin?.lastCheckedAt);
   const key = coinKey(coin);
   const fromAi = state.ai?.[key]?.[field];
   if (!fromAi || typeof fromAi !== "object") return lean;
+  const aiStatus = fromAi.status === "yes" ? "yes" : "no";
+  const aiPlanned =
+    aiStatus === "no" && fromAi.plannedDate
+      ? String(fromAi.plannedDate).slice(0, 10)
+      : undefined;
   return {
     ...fromAi,
-    status: lean.status,
-    plannedDate: lean.plannedDate || fromAi.plannedDate,
+    status: aiStatus,
+    plannedDate: aiPlanned || lean.plannedDate,
     checkedAt: fromAi.checkedAt || lean.checkedAt,
   };
 }
@@ -420,7 +425,7 @@ function forceIssueUrl(coin) {
     `Please re-run the AI check for **${sym}** (${coin.name}).`,
     "",
     "```bash",
-    `node scripts/update-data.mjs --force=${sym}`,
+    `node scripts/update.mjs --force=${sym}`,
     "```",
     "",
     "Reason:",
@@ -438,7 +443,7 @@ function forceDetail(coin) {
   return {
     title: "Request recheck",
     result: `Open a GitHub issue for ${sym}`,
-    why: `Suggests: node scripts/update-data.mjs --force=${sym}`,
+    why: `Suggests: node scripts/update.mjs --force=${sym}`,
     sources: [],
     checked: "",
   };

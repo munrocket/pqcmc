@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Post update-data hook:
+ * Post update.mjs hook:
  * 1. Refresh sitemap.xml (lastmod = today / stats.generatedAt)
  * 2. Notify IndexNow (Bing / Yandex / others) that https://pqcmc.com/ changed
  *
