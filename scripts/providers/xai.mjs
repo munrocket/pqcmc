@@ -60,12 +60,12 @@ Schema:
 }
 
 Rules:
-- Consider post-quantum ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS etc. Smart-contract/PQ-L2 on PQ blockchain. 
-- Consider not post-quantum secp256k1, SHA, RSA, ECDSA, Ed25519, X25519, AES, ChaCha20 etc. Smart-contract/L2 on vulnerable blockchain.
 - Use recent public information and include source URLs for each field.
 - If you find an announced migration date, set plannedDate.
-- status yes means already post-quantum in production for this field.
-- status no means not post-quantum yet.
+- Consider post-quantum algos ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS etc.
+- Consider not post-quantum algos Secp256k1, SHA, RSA, ECDSA, Ed25519, X25519, AES, ChaCha20 etc.
+- status yes means already post-quantum algos in production. For smart-contract/PQ-L2 on PQ underlying blockchain. If blockchain supports several algorithms, PQ algo should be by defalut.
+- status no means not post-quantum yet. Smart-contract/L2 on vulnerable blockchain.
 - Keep nore concise and factual.
 - Today is ${todayIso}.
 `.trim();

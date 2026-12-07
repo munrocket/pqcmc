@@ -7,13 +7,14 @@ const HEADERS = { Accept: "application/json" };
 const DETAIL_GAP_MS = 20000;
 const MARKETS_GAP_MS = 15000;
 
-async function fetchCoingeckoCoinList() {
+export async function fetchCoingeckoCoinList() {
   console.log("[coingecko] fetching coins/list to resolve ids");
   const url = new URL(`${CG_BASE}/coins/list`);
   return fetchJsonWithRetry(url, { headers: HEADERS });
 }
 
-function pickIdFromList(coin, list) {
+/** Resolve CoinGecko id from coins/list by exact ticker and/or full name. */
+export function pickIdFromList(coin, list) {
   const symbol = String(coin.symbol || "").toLowerCase();
   const name = String(coin.name || "").toLowerCase();
   if (!symbol && !name) return null;

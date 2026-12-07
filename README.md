@@ -15,7 +15,7 @@ Status rendering:
 ## How updates work
 
 A daily GitHub Action runs `scripts/update.mjs` and updates generated artifacts:
-- `data/coins.json` — lean listing (`signatures` / `addresses` / `transactions` as `yes`|`no`|`YYYY-MM-DD` planned)
+- `data/coins.json` — lean listing (`cmcSlug`, `coingeckoId`, `signatures` / `addresses` / `transactions` as `yes`|`no`|`YYYY-MM-DD` planned)
 - `data/ai.json` — AI detail keyed by symbol (why, sources, planned dates; loaded on tip open)
 - `data/markets.json` — exchange shortnames keyed by symbol (loaded on market-cap interaction)
 - `data/exchanges.json` — exchange metadata

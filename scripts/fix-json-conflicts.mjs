@@ -43,13 +43,20 @@ function roundUsd(value, { money = false } = {}) {
   return Math.round(n * 1e8) / 1e8;
 }
 
+function normalizeSource(value) {
+  const s = String(value || "");
+  if (s === "top300" || s === "top800") return "top800";
+  if (s === "forced") return "forced";
+  return s || "top800";
+}
+
 function orderCoinRow(row, aiEntry) {
   const out = {
-    id: row.id,
-    source: row.source,
     symbol: row.symbol,
     name: row.name,
   };
+  if (row.cmcSlug) out.cmcSlug = String(row.cmcSlug);
+  if (row.coingeckoId) out.coingeckoId = String(row.coingeckoId);
   if (row.githubUrl) out.githubUrl = row.githubUrl;
   out.marketCapUsd = roundUsd(row.marketCapUsd, { money: true });
   const price = roundUsd(row.priceUsd);
@@ -60,6 +67,7 @@ function orderCoinRow(row, aiEntry) {
   out.addresses = statusLean(aiEntry?.addresses ?? row.addresses);
   out.transactions = statusLean(aiEntry?.transactions ?? row.transactions);
   out.lastCheckedAt = dateOnly(aiEntry?.lastCheckedAt ?? row.lastCheckedAt);
+  out.source = normalizeSource(row.source);
   return out;
 }
 

@@ -6,7 +6,7 @@ const CMC_QUOTES = "https://pro-api.coinmarketcap.com/v1/cryptocurrency/quotes/l
 const CMC_INFO = "https://pro-api.coinmarketcap.com/v2/cryptocurrency/info";
 
 /** Fetch CMC listings. `limit` defaults to 800 (caller usually passes 800 − nForced + 1). */
-export async function fetchTop300FromCmc(apiKey, { limit = 800 } = {}) {
+export async function fetchTop800FromCmc(apiKey, { limit = 800 } = {}) {
   if (!apiKey) {
     throw new Error("CMC_API_KEY is required");
   }
@@ -23,7 +23,7 @@ export async function fetchTop300FromCmc(apiKey, { limit = 800 } = {}) {
   });
 
   return (body.data || []).map((coin) => ({
-    source: "top300",
+    source: "top800",
     cmcId: coin.id,
     name: coin.name,
     symbol: coin.symbol,

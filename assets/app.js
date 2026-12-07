@@ -358,32 +358,28 @@ function exchangeUrl(shortname) {
   return state.exchanges[shortname]?.url || null;
 }
 
-function coinSlug(coin) {
-  return String(coin?.name || coin?.symbol || "")
-    .toLowerCase()
-    .normalize("NFKD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "");
-}
-
-/** CoinMarketCap + CoinGecko profile URLs for tip sources. */
+/** CoinMarketCap + CoinGecko profile URLs from coins.json fields. */
 function coinProfileUrls(coin) {
-  const slug = coinSlug(coin);
-  if (!slug) return [];
-  return [
-    `https://coinmarketcap.com/currencies/${slug}/`,
-    `https://www.coingecko.com/en/coins/${slug}`,
-  ];
+  const urls = [];
+  if (coin?.cmcSlug) {
+    urls.push(`https://coinmarketcap.com/currencies/${coin.cmcSlug}/`);
+  }
+  if (coin?.coingeckoId) {
+    urls.push(`https://www.coingecko.com/en/coins/${coin.coingeckoId}`);
+  }
+  return urls;
 }
 
 function coinNameDetail(coin) {
   const sym = String(coin?.symbol || "").toUpperCase();
+  const sources = coinProfileUrls(coin);
   return {
     title: coin?.name || sym || "Coin",
     result: sym ? `${coin.name} (${sym})` : String(coin?.name || "Coin"),
-    why: "Profiles on CoinMarketCap and CoinGecko.",
-    sources: coinProfileUrls(coin),
+    why: sources.length
+      ? "Official listing pages on CoinMarketCap and CoinGecko."
+      : "Profile links not resolved yet.",
+    sources,
     checked: "",
   };
 }
