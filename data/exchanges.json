@@ -1088,5 +1088,10 @@
     "shortname": "globe-derivative-exchange",
     "name": "Globe Derivative Exchange",
     "url": "https://globe.exchange/"
+  },
+  "coinmy": {
+    "shortname": "coinmy",
+    "name": "CoinMy",
+    "url": "https://www.coinmy.com/en-us"
   }
 }

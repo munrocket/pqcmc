@@ -1836,6 +1836,18 @@
     "bithumb",
     "bitunix"
   ],
+  "ctk": [
+    "binance",
+    "mexc",
+    "lbank",
+    "bithumb",
+    "toobit",
+    "ourbit",
+    "bitunix",
+    "uzx",
+    "bitvavo",
+    "weex"
+  ],
   "ctm": [
     "mexc",
     "xt",
@@ -3091,6 +3103,18 @@
     "mexc",
     "kraken",
     "bingx"
+  ],
+  "h": [
+    "gate",
+    "bybit",
+    "bitget",
+    "kucoin",
+    "binance-alpha",
+    "mexc",
+    "bingx",
+    "toobit",
+    "bitunix",
+    "kcex"
   ],
   "hana": [
     "binance-alpha",
@@ -5161,6 +5185,18 @@
     "kraken",
     "bingx"
   ],
+  "portal": [
+    "binance",
+    "bitget",
+    "gate",
+    "bybit",
+    "kucoin",
+    "mexc",
+    "htx",
+    "binance-tr",
+    "bingx",
+    "kraken"
+  ],
   "power": [
     "binance-alpha",
     "bitget",
@@ -6736,6 +6772,18 @@
     "kucoin",
     "mexc",
     "htx"
+  ],
+  "trust": [
+    "upbit",
+    "coinbase-exchange",
+    "gate",
+    "bitget",
+    "kucoin",
+    "mexc",
+    "binance-alpha",
+    "kraken",
+    "bithumb",
+    "ourbit"
   ],
   "truth": [
     "kucoin",
