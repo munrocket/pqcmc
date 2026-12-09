@@ -2831,46 +2831,46 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "Default user signing is EVM secp256k1 ECDSA; consensus is not PQ yet. Only zone guardians use ML-DSA. End-to-end target is 2027-02-05.",
-      "checkedAt": "2026-12-08T13:29:27.325Z",
+      "nore": "Guardians sign with ML-DSA, but consensus and default user signatures are still classical; Zero/ATLAS end-to-end PQ is targeted for 2027-02-05.",
+      "checkedAt": "2026-12-09T15:05:57.152Z",
       "sources": [
         "https://x.com/LayerZero_Core/status/2129015920853131429",
         "https://docs.layerzero.network/chain/evm-zone",
-        "https://guardian.security/blog/quantum-resistant-crypto-list/",
-        "https://raw.githubusercontent.com/algorand/go-algorand-sdk/main/types/signature.go",
-        "https://coinmarketcap.com/academy/article/layerzero-hash-based-prover-second-quantum-path",
-        "https://www.coinewsify.ai/data/news/6ad255e31da44c7d7cc41e7c/layerzero-launches-aerie-a-post-quantum-signature-aggregation-system"
+        "https://raw.githubusercontent.com/open-wallet-standard/core/main/docs/07-supported-chains.md",
+        "https://layerzero.network/blog/introducing-aerie",
+        "https://insidebitcoins.com/news/layerzero-hash-based-jolt-pro-post-quantum",
+        "https://pqtracker.xyz/dates/"
       ]
     },
     "addresses": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "EVM Zone uses Ethereum keccak/secp256k1 addresses. No default PQ address scheme; user-custody migration is inside the 2027-02-05 plan.",
-      "checkedAt": "2026-12-08T13:29:27.325Z",
+      "nore": "User custody is not migrated; the EVM Zone uses Ethereum secp256k1/Keccak addresses, not a default PQ address scheme.",
+      "checkedAt": "2026-12-09T15:05:57.152Z",
       "sources": [
-        "https://docs.layerzero.network/chain/evm-zone",
         "https://x.com/LayerZero_Core/status/2129015920853131429",
-        "https://raw.githubusercontent.com/algorand/go-algorand-sdk/main/types/signature.go",
-        "https://coinmarketcap.com/academy/article/layerzero-hash-based-prover-second-quantum-path",
-        "https://www.coinewsify.ai/data/news/6ad255e31da44c7d7cc41e7c/layerzero-launches-aerie-a-post-quantum-signature-aggregation-system",
-        "https://www.gate.com/news/detail/ZRO/layerzero-labs-unveils-aerie-post-quantum-signature-system-on-october-16-25005751"
+        "https://docs.layerzero.network/chain/evm-zone",
+        "https://raw.githubusercontent.com/open-wallet-standard/core/main/docs/07-supported-chains.md",
+        "https://layerzero.network/blog/introducing-aerie",
+        "https://insidebitcoins.com/news/layerzero-hash-based-jolt-pro-post-quantum",
+        "https://pqtracker.xyz/dates/"
       ]
     },
     "transactions": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "User txs stay classical EVM (ECDSA, Keccak) on a non-PQ consensus chain. Jolt Pro/Akita lattice execution proofs are PQ in production, but tx authorization is not PQ by default.",
-      "checkedAt": "2026-12-08T13:29:27.325Z",
+      "nore": "EVM Zone transactions are classical Ethereum txs (ECDSA). Jolt Pro/Akita state-transition proofs are PQ, but user transactions are not PQ by default.",
+      "checkedAt": "2026-12-09T15:05:57.152Z",
       "sources": [
-        "https://x.com/LayerZero_Core/status/2129015920853131429",
-        "https://layerzero.network/blog/introducing-akita",
-        "https://docs.layerzero.network/chain/beacon-chain",
-        "https://raw.githubusercontent.com/algorand/go-algorand-sdk/main/types/signature.go",
-        "https://coinmarketcap.com/academy/article/layerzero-hash-based-prover-second-quantum-path",
-        "https://www.coinewsify.ai/data/news/6ad255e31da44c7d7cc41e7c/layerzero-launches-aerie-a-post-quantum-signature-aggregation-system"
+        "https://docs.layerzero.network/chain/evm-zone",
+        "https://layerzero.network/blog/hash-based-proving-jolt-pro",
+        "https://raw.githubusercontent.com/open-wallet-standard/core/main/docs/07-supported-chains.md",
+        "https://layerzero.network/blog/introducing-aerie",
+        "https://insidebitcoins.com/news/layerzero-hash-based-jolt-pro-post-quantum",
+        "https://pqtracker.xyz/dates/"
       ]
     },
-    "lastCheckedAt": "2026-12-08T13:29:27.325Z"
+    "lastCheckedAt": "2026-12-09T15:05:57.152Z"
   },
   "xdc": {
     "signatures": {

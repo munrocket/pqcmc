@@ -423,6 +423,18 @@
     "crypto-com-exchange",
     "lbank"
   ],
+  "ansem": [
+    "mexc",
+    "htx",
+    "lbank",
+    "bingx",
+    "ourbit",
+    "kcex",
+    "biconomy",
+    "bitbase-com",
+    "kucoin",
+    "blofin"
+  ],
   "antb": [
     "binance",
     "bingx",
@@ -1145,6 +1157,18 @@
     "lbank",
     "bingx",
     "kraken"
+  ],
+  "bmt": [
+    "binance",
+    "upbit",
+    "gate",
+    "bitget",
+    "bybit",
+    "kucoin",
+    "mexc",
+    "htx",
+    "crypto-com-exchange",
+    "lbank"
   ],
   "bnb": [
     "binance",
@@ -6440,6 +6464,14 @@
     "upbit",
     "mexc",
     "crypto-com-exchange"
+  ],
+  "strn": [
+    "binance-alpha",
+    "okx",
+    "mexc",
+    "bithumb",
+    "bingx",
+    "ourbit"
   ],
   "stx": [
     "binance",
