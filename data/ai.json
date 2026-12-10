@@ -2831,46 +2831,46 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "Guardians sign with ML-DSA, but consensus and default user signatures are still classical; Zero/ATLAS end-to-end PQ is targeted for 2027-02-05.",
-      "checkedAt": "2026-12-09T15:05:57.152Z",
+      "nore": "Guardians already sign with ML-DSA, but consensus and user/wallet signatures are not PQ; EVM zone still uses secp256k1 ECDSA. End-to-end target is 2027-02-05.",
+      "checkedAt": "2026-12-10T17:03:36.657Z",
       "sources": [
         "https://x.com/LayerZero_Core/status/2129015920853131429",
+        "https://x.com/ryanzarick/status/2128638404460224780",
         "https://docs.layerzero.network/chain/evm-zone",
-        "https://raw.githubusercontent.com/open-wallet-standard/core/main/docs/07-supported-chains.md",
-        "https://layerzero.network/blog/introducing-aerie",
-        "https://insidebitcoins.com/news/layerzero-hash-based-jolt-pro-post-quantum",
-        "https://pqtracker.xyz/dates/"
+        "https://www.binance.com/en/square/post/395530737290035",
+        "https://x.com/PrimordialAA/status/2128997836125851844",
+        "https://t.signalplus.com/crypto-news/detail/layerzero-aerie-post-quantum-signature-aggregation"
       ]
     },
     "addresses": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "User custody is not migrated; the EVM Zone uses Ethereum secp256k1/Keccak addresses, not a default PQ address scheme.",
-      "checkedAt": "2026-12-09T15:05:57.152Z",
+      "nore": "Accounts are standard EVM addresses (keccak256 of secp256k1 keys) via existing wallets. User-custody migration is not done; full PQ targeted 2027-02-05.",
+      "checkedAt": "2026-12-10T17:03:36.657Z",
       "sources": [
-        "https://x.com/LayerZero_Core/status/2129015920853131429",
         "https://docs.layerzero.network/chain/evm-zone",
-        "https://raw.githubusercontent.com/open-wallet-standard/core/main/docs/07-supported-chains.md",
-        "https://layerzero.network/blog/introducing-aerie",
-        "https://insidebitcoins.com/news/layerzero-hash-based-jolt-pro-post-quantum",
-        "https://pqtracker.xyz/dates/"
+        "https://x.com/LayerZero_Core/status/2129015920853131429",
+        "https://www.tokenpost.com/news/technology/69150",
+        "https://www.binance.com/en/square/post/395530737290035",
+        "https://x.com/PrimordialAA/status/2128997836125851844",
+        "https://t.signalplus.com/crypto-news/detail/layerzero-aerie-post-quantum-signature-aggregation"
       ]
     },
     "transactions": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "EVM Zone transactions are classical Ethereum txs (ECDSA). Jolt Pro/Akita state-transition proofs are PQ, but user transactions are not PQ by default.",
-      "checkedAt": "2026-12-09T15:05:57.152Z",
+      "nore": "User txs are EVM types 0/1/2/4 authorized by ECDSA. State-transition proofs (Jolt Pro) are PQ, but tx authorization is not. End-to-end target 2027-02-05.",
+      "checkedAt": "2026-12-10T17:03:36.657Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
-        "https://layerzero.network/blog/hash-based-proving-jolt-pro",
-        "https://raw.githubusercontent.com/open-wallet-standard/core/main/docs/07-supported-chains.md",
-        "https://layerzero.network/blog/introducing-aerie",
-        "https://insidebitcoins.com/news/layerzero-hash-based-jolt-pro-post-quantum",
-        "https://pqtracker.xyz/dates/"
+        "https://x.com/LayerZero_Core/status/2129015920853131429",
+        "https://x.com/PrimordialAA/status/2128998233129263198",
+        "https://www.binance.com/en/square/post/395530737290035",
+        "https://x.com/PrimordialAA/status/2128997836125851844",
+        "https://t.signalplus.com/crypto-news/detail/layerzero-aerie-post-quantum-signature-aggregation"
       ]
     },
-    "lastCheckedAt": "2026-12-09T15:05:57.152Z"
+    "lastCheckedAt": "2026-12-10T17:03:36.657Z"
   },
   "xdc": {
     "signatures": {

@@ -96,6 +96,11 @@
     "bitkub",
     "revolut-x"
   ],
+  "aca": [
+    "gate",
+    "changenow",
+    "coindcx"
+  ],
   "ach": [
     "binance",
     "coinbase-exchange",
@@ -2768,6 +2773,18 @@
     "bitunix",
     "kcex"
   ],
+  "fort": [
+    "coinbase-exchange",
+    "upbit",
+    "gate",
+    "bybit",
+    "mexc",
+    "bithumb",
+    "bitunix",
+    "kcex",
+    "biconomy",
+    "kucoin"
+  ],
   "frax": [
     "bigone",
     "bitvavo"
@@ -3290,6 +3307,13 @@
     "lbank",
     "binance-tr"
   ],
+  "iag": [
+    "gate",
+    "kucoin",
+    "kraken",
+    "bitget",
+    "cofinex"
+  ],
   "icnt": [
     "coinbase-exchange",
     "bitget",
@@ -3761,6 +3785,18 @@
     "xt",
     "bitkub",
     "poloniex"
+  ],
+  "la": [
+    "binance",
+    "upbit",
+    "coinbase-exchange",
+    "bybit",
+    "bitget",
+    "kucoin",
+    "gate",
+    "mexc",
+    "bithumb",
+    "binance-tr"
   ],
   "lab": [
     "binance-alpha",
@@ -5735,6 +5771,9 @@
     "blockfin",
     "revolut-x"
   ],
+  "rsoxs": [
+    "bitget"
+  ],
   "rspcx": [
     "bitget"
   ],
@@ -7221,6 +7260,18 @@
     "pionex",
     "digifinex",
     "picol"
+  ],
+  "verona": [
+    "bybit",
+    "bitget",
+    "gate",
+    "upbit",
+    "mexc",
+    "kucoin",
+    "bithumb",
+    "bitunix",
+    "bitvavo",
+    "kraken"
   ],
   "vet": [
     "binance",
