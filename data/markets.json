@@ -1163,6 +1163,14 @@
     "bingx",
     "kraken"
   ],
+  "bmnrb": [
+    "binance",
+    "hotcoin-global",
+    "biconomy",
+    "poloniex",
+    "tokocrypto",
+    "bitkan"
+  ],
   "bmt": [
     "binance",
     "upbit",
@@ -2115,6 +2123,13 @@
   "divi": [
     "nonkyc"
   ],
+  "dka": [
+    "upbit",
+    "gate",
+    "htx",
+    "bithumb",
+    "coinup-io"
+  ],
   "dna": [
     "binance-alpha",
     "bitget",
@@ -2526,6 +2541,29 @@
     "biconomy",
     "whitebit",
     "picol"
+  ],
+  "evaa": [
+    "binance-alpha",
+    "gate",
+    "bitget",
+    "kucoin",
+    "kraken",
+    "bingx",
+    "lbank",
+    "toobit",
+    "ourbit",
+    "bitunix"
+  ],
+  "ewyb": [
+    "binance",
+    "lbank",
+    "hotcoin-global",
+    "kcex",
+    "tokocrypto",
+    "bitkan",
+    "easicoin",
+    "zke",
+    "idax-exchange"
   ],
   "f": [
     "binance",
@@ -5280,6 +5318,18 @@
     "blofin",
     "btcc",
     "bitvavo"
+  ],
+  "predict": [
+    "binance-alpha",
+    "kucoin",
+    "gate",
+    "htx",
+    "lbank",
+    "xt",
+    "ourbit",
+    "bingx",
+    "kcex",
+    "bitunix"
   ],
   "preopai": [
     "bitget"

@@ -1093,5 +1093,10 @@
     "shortname": "coinmy",
     "name": "CoinMy",
     "url": "https://www.coinmy.com/en-us"
+  },
+  "secondbtc": {
+    "shortname": "secondbtc",
+    "name": "SecondBTC",
+    "url": "https://secondbtc.com/"
   }
 }

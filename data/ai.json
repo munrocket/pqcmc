@@ -2831,46 +2831,46 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "Guardians already sign with ML-DSA, but consensus and user/wallet signatures are not PQ; EVM zone still uses secp256k1 ECDSA. End-to-end target is 2027-02-05.",
-      "checkedAt": "2026-12-10T17:03:36.657Z",
+      "nore": "Guardians already sign with ML-DSA, but consensus signatures are not post-quantum and PQ is not the default; end-to-end target is 2027-02-05.",
+      "checkedAt": "2026-12-11T18:25:40.147Z",
       "sources": [
         "https://x.com/LayerZero_Core/status/2129015920853131429",
-        "https://x.com/ryanzarick/status/2128638404460224780",
-        "https://docs.layerzero.network/chain/evm-zone",
-        "https://www.binance.com/en/square/post/395530737290035",
-        "https://x.com/PrimordialAA/status/2128997836125851844",
-        "https://t.signalplus.com/crypto-news/detail/layerzero-aerie-post-quantum-signature-aggregation"
+        "https://docs.layerzero.network/chain/beacon-chain",
+        "https://dev.gas.zip/layerzero/chain-support/outbound",
+        "https://github.com/Sonofmecury/pqc-blockchain-signatures",
+        "https://pro.edgex.exchange/en-US/news/article/layerzero-hash-based-prover-second-post-quantum-path",
+        "https://www.gate.com/news/detail/layerzero-launches-aerie-post-quantum-signature-system-aggregates-32768-7590"
       ]
     },
     "addresses": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "Accounts are standard EVM addresses (keccak256 of secp256k1 keys) via existing wallets. User-custody migration is not done; full PQ targeted 2027-02-05.",
-      "checkedAt": "2026-12-10T17:03:36.657Z",
+      "nore": "EVM Zone uses Ethereum-style secp256k1 addresses and existing wallets; user custody is not post-quantum yet.",
+      "checkedAt": "2026-12-11T18:25:40.147Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
         "https://x.com/LayerZero_Core/status/2129015920853131429",
-        "https://www.tokenpost.com/news/technology/69150",
-        "https://www.binance.com/en/square/post/395530737290035",
-        "https://x.com/PrimordialAA/status/2128997836125851844",
-        "https://t.signalplus.com/crypto-news/detail/layerzero-aerie-post-quantum-signature-aggregation"
+        "https://dev.gas.zip/layerzero/chain-support/outbound",
+        "https://github.com/Sonofmecury/pqc-blockchain-signatures",
+        "https://pro.edgex.exchange/en-US/news/article/layerzero-hash-based-prover-second-post-quantum-path",
+        "https://www.gate.com/news/detail/layerzero-launches-aerie-post-quantum-signature-system-aggregates-32768-7590"
       ]
     },
     "transactions": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "User txs are EVM types 0/1/2/4 authorized by ECDSA. State-transition proofs (Jolt Pro) are PQ, but tx authorization is not. End-to-end target 2027-02-05.",
-      "checkedAt": "2026-12-10T17:03:36.657Z",
+      "nore": "User transactions follow Ethereum ECDSA rules; user custody and consensus remain classical until the 2027-02-05 target.",
+      "checkedAt": "2026-12-11T18:25:40.147Z",
       "sources": [
+        "https://www.tokenpost.com/news/technology/69150",
         "https://docs.layerzero.network/chain/evm-zone",
-        "https://x.com/LayerZero_Core/status/2129015920853131429",
-        "https://x.com/PrimordialAA/status/2128998233129263198",
-        "https://www.binance.com/en/square/post/395530737290035",
-        "https://x.com/PrimordialAA/status/2128997836125851844",
-        "https://t.signalplus.com/crypto-news/detail/layerzero-aerie-post-quantum-signature-aggregation"
+        "https://dev.gas.zip/layerzero/chain-support/outbound",
+        "https://github.com/Sonofmecury/pqc-blockchain-signatures",
+        "https://pro.edgex.exchange/en-US/news/article/layerzero-hash-based-prover-second-post-quantum-path",
+        "https://www.gate.com/news/detail/layerzero-launches-aerie-post-quantum-signature-system-aggregates-32768-7590"
       ]
     },
-    "lastCheckedAt": "2026-12-10T17:03:36.657Z"
+    "lastCheckedAt": "2026-12-11T18:25:40.147Z"
   },
   "xdc": {
     "signatures": {
