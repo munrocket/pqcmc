@@ -1093,6 +1093,15 @@
     "triv",
     "indodax"
   ],
+  "bgsc": [
+    "gate",
+    "bitget",
+    "biconomy",
+    "digifinex",
+    "binance-alpha",
+    "poloniex",
+    "changenow"
+  ],
   "bigtime": [
     "binance",
     "upbit",
@@ -5766,6 +5775,9 @@
     "bitstamp",
     "xt",
     "gemini"
+  ],
+  "rmu": [
+    "bitget"
   ],
   "rnvda": [
     "bitget"
