@@ -86,44 +86,20 @@
   "eth": {
     "signatures": {
       "status": "no",
-<<<<<<< Updated upstream
-      "nore": "Mainnet still uses ECDSA (secp256k1) and BLS, not PQ. leanSPHINCS/leanXMSS are on devnets; H1 2027 is a target with no confirmed fork date.",
-      "checkedAt": "2026-12-12T17:03:49.081Z",
-=======
       "plannedDate": "2027-06-30",
       "nore": "Mainnet still uses ECDSA for accounts and BLS for validators. leanXMSS/leanSPHINCS are devnet-only. The public target is H1 2027, not a fixed fork; Hegotá (EF favors Q1 2027) is opt-in frames and key registration, and the consensus cutover is undecided.",
       "checkedAt": "2026-12-14T09:40:39.982Z",
->>>>>>> Stashed changes
       "sources": [
         "https://pq.ethereum.org/faq/",
         "https://pq.ethereum.org/transition/",
         "https://blog.ethereum.org/2026/12/08/pqai-2",
         "https://ethereum.org/roadmap/security/quantum-resistance/",
-<<<<<<< Updated upstream
-        "https://pq.ethereum.org/transition/",
-        "https://pq.ethereum.org/plan/",
-        "https://digialps.com/post-quantum-ethereum-vitalik-upgrade-explained/",
-        "https://ethereum.org/roadmap/future-proofing/",
-        "https://ethereum.org/roadmap/security/"
-=======
         "https://ethereum.org/roadmap/security/",
         "https://catapult.trade/data/news/key-facts-hegota-targets-q1-2027-eip-8483-adopted-pq-orbit-assessed-e1ba52"
->>>>>>> Stashed changes
       ]
     },
     "addresses": {
       "status": "no",
-<<<<<<< Updated upstream
-      "nore": "Addresses are 20-byte Keccak-256 truncations of secp256k1 keys, not a PQ address scheme. No address is fully quantum-safe; the plan keeps addresses and rotates keys.",
-      "checkedAt": "2026-12-12T17:03:49.081Z",
-      "sources": [
-        "https://info.etherscan.com/is-my-address-quantum-safe/",
-        "https://ethereum.org/roadmap/security/quantum-resistance/",
-        "https://pq.ethereum.org/transition/",
-        "https://digialps.com/post-quantum-ethereum-vitalik-upgrade-explained/",
-        "https://ethereum.org/roadmap/future-proofing/",
-        "https://ethereum.org/roadmap/security/"
-=======
       "nore": "EOA addresses remain the last 20 bytes of Keccak-256 of an ECDSA public key, not a PQ public key or PQ-native ID. The plan keeps the same account and changes authorization; no address-format migration date is set.",
       "checkedAt": "2026-12-14T09:40:39.982Z",
       "sources": [
@@ -133,25 +109,10 @@
         "https://ethereum.org/roadmap/security/",
         "https://catapult.trade/data/news/key-facts-hegota-targets-q1-2027-eip-8483-adopted-pq-orbit-assessed-e1ba52",
         "https://terminal.kryptomagazin.cz/en/quantum-readiness/ethereum"
->>>>>>> Stashed changes
       ]
     },
     "transactions": {
       "status": "no",
-<<<<<<< Updated upstream
-      "nore": "User transactions are ECDSA-signed. Quantum-resistant transactions are an H1 2027 target (Hegotá opt-in aimed at Q1 2027); not live on mainnet and no date is confirmed.",
-      "checkedAt": "2026-12-12T17:03:49.081Z",
-      "sources": [
-        "https://ethereum.org/roadmap/security/quantum-resistance/",
-        "https://pq.ethereum.org/plan/",
-        "https://blog.ethereum.org/2026/11/23/pqai-0",
-        "https://digialps.com/post-quantum-ethereum-vitalik-upgrade-explained/",
-        "https://pq.ethereum.org/transition/",
-        "https://ethereum.org/roadmap/future-proofing/"
-      ]
-    },
-    "lastCheckedAt": "2026-12-12T17:03:49.081Z"
-=======
       "plannedDate": "2027-06-30",
       "nore": "Production transactions are still authorized by ECDSA. EIP-8141 frame transactions are scheduled for Hegotá but not on mainnet and would be opt-in. H1 2027 is the target for quantum-resistant transactions, not a confirmed activation day; ECDSA stays the default until a later cutover.",
       "checkedAt": "2026-12-14T09:40:39.982Z",
@@ -165,7 +126,6 @@
       ]
     },
     "lastCheckedAt": "2026-12-14T09:40:39.982Z"
->>>>>>> Stashed changes
   },
   "usdc": {
     "signatures": {
