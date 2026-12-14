@@ -86,19 +86,34 @@
   "eth": {
     "signatures": {
       "status": "no",
+<<<<<<< Updated upstream
       "nore": "Mainnet still uses ECDSA (secp256k1) and BLS, not PQ. leanSPHINCS/leanXMSS are on devnets; H1 2027 is a target with no confirmed fork date.",
       "checkedAt": "2026-12-12T17:03:49.081Z",
+=======
+      "plannedDate": "2027-06-30",
+      "nore": "Mainnet still uses ECDSA for accounts and BLS for validators. leanXMSS/leanSPHINCS are devnet-only. The public target is H1 2027, not a fixed fork; Hegotá (EF favors Q1 2027) is opt-in frames and key registration, and the consensus cutover is undecided.",
+      "checkedAt": "2026-12-14T09:40:39.982Z",
+>>>>>>> Stashed changes
       "sources": [
+        "https://pq.ethereum.org/faq/",
+        "https://pq.ethereum.org/transition/",
+        "https://blog.ethereum.org/2026/12/08/pqai-2",
         "https://ethereum.org/roadmap/security/quantum-resistance/",
+<<<<<<< Updated upstream
         "https://pq.ethereum.org/transition/",
         "https://pq.ethereum.org/plan/",
         "https://digialps.com/post-quantum-ethereum-vitalik-upgrade-explained/",
         "https://ethereum.org/roadmap/future-proofing/",
         "https://ethereum.org/roadmap/security/"
+=======
+        "https://ethereum.org/roadmap/security/",
+        "https://catapult.trade/data/news/key-facts-hegota-targets-q1-2027-eip-8483-adopted-pq-orbit-assessed-e1ba52"
+>>>>>>> Stashed changes
       ]
     },
     "addresses": {
       "status": "no",
+<<<<<<< Updated upstream
       "nore": "Addresses are 20-byte Keccak-256 truncations of secp256k1 keys, not a PQ address scheme. No address is fully quantum-safe; the plan keeps addresses and rotates keys.",
       "checkedAt": "2026-12-12T17:03:49.081Z",
       "sources": [
@@ -108,10 +123,22 @@
         "https://digialps.com/post-quantum-ethereum-vitalik-upgrade-explained/",
         "https://ethereum.org/roadmap/future-proofing/",
         "https://ethereum.org/roadmap/security/"
+=======
+      "nore": "EOA addresses remain the last 20 bytes of Keccak-256 of an ECDSA public key, not a PQ public key or PQ-native ID. The plan keeps the same account and changes authorization; no address-format migration date is set.",
+      "checkedAt": "2026-12-14T09:40:39.982Z",
+      "sources": [
+        "https://ethereum.org/developers/docs/accounts/",
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://pq.ethereum.org/transition/",
+        "https://ethereum.org/roadmap/security/",
+        "https://catapult.trade/data/news/key-facts-hegota-targets-q1-2027-eip-8483-adopted-pq-orbit-assessed-e1ba52",
+        "https://terminal.kryptomagazin.cz/en/quantum-readiness/ethereum"
+>>>>>>> Stashed changes
       ]
     },
     "transactions": {
       "status": "no",
+<<<<<<< Updated upstream
       "nore": "User transactions are ECDSA-signed. Quantum-resistant transactions are an H1 2027 target (Hegotá opt-in aimed at Q1 2027); not live on mainnet and no date is confirmed.",
       "checkedAt": "2026-12-12T17:03:49.081Z",
       "sources": [
@@ -124,6 +151,21 @@
       ]
     },
     "lastCheckedAt": "2026-12-12T17:03:49.081Z"
+=======
+      "plannedDate": "2027-06-30",
+      "nore": "Production transactions are still authorized by ECDSA. EIP-8141 frame transactions are scheduled for Hegotá but not on mainnet and would be opt-in. H1 2027 is the target for quantum-resistant transactions, not a confirmed activation day; ECDSA stays the default until a later cutover.",
+      "checkedAt": "2026-12-14T09:40:39.982Z",
+      "sources": [
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://pq.ethereum.org/plan/",
+        "https://pq.ethereum.org/transition/",
+        "https://blog.ethereum.org/2026/12/08/pqai-2",
+        "https://ethereum.org/roadmap/security/",
+        "https://catapult.trade/data/news/key-facts-hegota-targets-q1-2027-eip-8483-adopted-pq-orbit-assessed-e1ba52"
+      ]
+    },
+    "lastCheckedAt": "2026-12-14T09:40:39.982Z"
+>>>>>>> Stashed changes
   },
   "usdc": {
     "signatures": {
@@ -12983,45 +13025,44 @@
   "qrl": {
     "signatures": {
       "status": "yes",
-      "nore": "QRL mainnet has used mandatory XMSS hash-based signatures since genesis in June 2018; no classical signature path.",
-      "checkedAt": "2026-12-05T02:37:51.908Z",
+      "nore": "QRL mainnet has required XMSS (hash-based, NIST SP 800-208) signatures since genesis in June 2018; ML-DSA-87 is only on the QRL 2.0 testnet.",
+      "checkedAt": "2026-12-07T16:46:01.720Z",
       "sources": [
+        "https://docs.theqrl.org/what-is-qrl",
         "https://www.theqrl.org/blog/celebrating-8-years/",
         "https://docs.theqrl.org/use/wallet/overview/",
-        "https://quantascan.io/learn/xmss-explained",
-        "https://docs.theqrl.org/build/addresses",
+        "https://digitalguards.nl/blog/qrl2-pq-precompiles-merged",
         "https://hardyindex.com/chains/qrl",
-        "https://github.com/XMSS/xmss-reference/blob/master/README.md"
+        "https://docs.theqrl.org/build/address/address-scheme/"
       ]
     },
     "addresses": {
       "status": "yes",
-      "nore": "Production addresses encode XMSS parameters and a hash of the XMSS public key; only the XMSS address format is used.",
-      "checkedAt": "2026-12-05T02:37:51.908Z",
+      "nore": "Production addresses are XMSS hypertree addresses: descriptor encodes scheme XMSS and the address is derived from the XMSS public key (Merkle root plus public seed).",
+      "checkedAt": "2026-12-07T16:46:01.720Z",
       "sources": [
         "https://docs.theqrl.org/build/address/address-scheme/",
-        "https://www.theqrl.org/blog/celebrating-8-years/",
-        "https://quantascan.io/learn/xmss-explained",
-        "https://docs.theqrl.org/build/addresses",
+        "https://docs.theqrl.org/what-is-qrl",
+        "https://digitalguards.nl/blog/qrl2-pq-precompiles-merged",
         "https://hardyindex.com/chains/qrl",
-        "https://github.com/XMSS/xmss-reference/blob/master/README.md"
+        "https://gorusys.github.io/qrl-handbook/xmss/",
+        "https://www.theqrl.org/qips/qip003/"
       ]
     },
     "transactions": {
       "status": "yes",
-      "nore": "User transactions on mainnet are authorized with XMSS one-time signatures; nodes reject OTS reuse. QRL 2.0 (ML-DSA-87) remains testnet-only with no mainnet date.",
-      "checkedAt": "2026-12-05T02:37:51.908Z",
+      "nore": "Outgoing transactions are authorized with XMSS/WOTS+ one-time signatures; nodes reject reused OTS indexes. No classical EC/RSA spend path.",
+      "checkedAt": "2026-12-07T16:46:01.720Z",
       "sources": [
-        "https://www.theqrl.org/blog/celebrating-8-years/",
+        "https://docs.theqrl.org/developers/ots/",
         "https://docs.theqrl.org/use/wallet/overview/",
-        "https://quantascan.io/learn/xmss-explained",
-        "https://docs.theqrl.org/build/addresses",
+        "https://digitalguards.nl/blog/qrl2-pq-precompiles-merged",
         "https://hardyindex.com/chains/qrl",
-        "https://github.com/XMSS/xmss-reference/blob/master/README.md"
+        "https://docs.theqrl.org/build/address/address-scheme/",
+        "https://gorusys.github.io/qrl-handbook/xmss/"
       ]
     },
-    "lastCheckedAt": "2026-12-05T02:37:51.908Z",
-    "lastForcedAt": "2026-12-05T02:37:51.909Z"
+    "lastCheckedAt": "2026-12-07T16:46:01.720Z"
   },
   "tdc": {
     "signatures": {

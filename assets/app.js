@@ -384,6 +384,33 @@ function coinNameDetail(coin) {
   };
 }
 
+function githubDetail(coin) {
+  const gh = coin?.githubUrl;
+  if (!gh) {
+    return {
+      title: "GitHub",
+      result: "No repository linked",
+      why: "",
+      sources: [],
+      checked: "",
+    };
+  }
+  let label = gh;
+  try {
+    const u = new URL(gh);
+    label = `${u.hostname.replace(/^www\./, "")}${u.pathname}`.replace(/\/$/, "");
+  } catch {
+    /* keep raw */
+  }
+  return {
+    title: "GitHub",
+    result: label,
+    why: "Source repository for this project.",
+    sources: [gh],
+    checked: "",
+  };
+}
+
 function marketsDetail(coin) {
   if (!state.markets) {
     return {
@@ -788,41 +815,49 @@ function render() {
 
     const logo = coinLogoPath(coin);
     const gh = coin.githubUrl;
-    const ghCell = gh
-      ? `<a class="repo-star" href="${escapeAttr(gh)}" target="_blank" rel="noreferrer noopener" aria-label="GitHub repository for ${escapeAttr(coin.name)} (opens in a new tab)">★</a>`
-      : `<span class="cell-na" aria-label="No GitHub link">—</span>`;
+    const ghDetail = githubDetail(coin);
     const buyMarkets = marketsFor(coin);
     const firstBuyUrl = buyMarkets.length ? exchangeUrl(buyMarkets[0]) : null;
     const nameDetail = coinNameDetail(coin);
     const sym = String(coin.symbol || "").toUpperCase();
     const symKey = coinKey(coin);
-    const nameAttrs = ` class="coin-name detail-trigger" data-detail='${escapeAttr(JSON.stringify(nameDetail))}' tabindex="0" aria-label="${escapeAttr(`${nameDetail.result}. ${nameDetail.why}`)}"`;
-    const buyCls = "detail-trigger market-buy";
-    const buyAttrs = firstBuyUrl
-      ? ` data-buy-url="${escapeAttr(firstBuyUrl)}" data-detail-kind="markets" data-symbol="${escapeAttr(symKey)}" role="link" tabindex="0" aria-label="${escapeAttr(`${coin.name} market cap`)}"`
-      : ` data-detail-kind="markets" data-symbol="${escapeAttr(symKey)}" tabindex="0" aria-label="${escapeAttr(`${coin.name} market cap`)}"`;
+    const nameLabel = escapeAttr(`${nameDetail.result}. ${nameDetail.why}`);
+    const nameData = escapeAttr(JSON.stringify(nameDetail));
     const capText = formatCap(coin.marketCapUsd);
-    const capCell =
+    const capTdAttrs =
       capText === "—"
-        ? `<span class="cell-na" aria-label="No market cap">—</span>`
-        : `<span class="market-cap ${buyCls}"${buyAttrs}>${capText}</span>`;
+        ? ""
+        : firstBuyUrl
+          ? ` class="detail-trigger market-buy" data-buy-url="${escapeAttr(firstBuyUrl)}" data-detail-kind="markets" data-symbol="${escapeAttr(symKey)}" role="link" tabindex="0" aria-label="${escapeAttr(`${coin.name} market cap`)}"`
+          : ` class="detail-trigger market-buy" data-detail-kind="markets" data-symbol="${escapeAttr(symKey)}" tabindex="0" aria-label="${escapeAttr(`${coin.name} market cap`)}"`;
+    const trend = priceTrend(coin);
+    const trendDetail = priceTrendDetail(coin);
+    const trendLabel = escapeAttr(`${trendDetail.result}. ${trendDetail.why || ""}`);
+    const trendData = escapeAttr(JSON.stringify(trendDetail));
+    const ghTdAttrs = gh
+      ? ` class="github-cell detail-trigger" data-detail='${escapeAttr(JSON.stringify(ghDetail))}' tabindex="0" aria-label="${escapeAttr(`${ghDetail.result}. ${ghDetail.why}`)}"`
+      : ` class="github-cell"`;
     tr.innerHTML = `
-      <td>
+      <td class="detail-trigger" data-detail='${nameData}' tabindex="0" aria-label="${nameLabel}">
         <span class="coin-cell">
           <img class="logo" src="${escapeAttr(logo)}" alt="" width="24" height="24" loading="lazy" decoding="async">
-          <span${nameAttrs}>${dualText(coin.name, sym)}</span>
+          <span class="coin-name">${dualText(coin.name, sym)}</span>
         </span>
       </td>
-      <td>${capCell}</td>
-      <td><button type="button" class="status detail-trigger ${sig.cls}" data-detail-kind="status" data-symbol="${escapeAttr(symKey)}" data-field="signatures" aria-label="${escapeAttr(statusAriaLabel("Signatures", sigStatus))}">${dualText(sig.text, sig.short)}</button></td>
-      <td><button type="button" class="status detail-trigger ${addr.cls}" data-detail-kind="status" data-symbol="${escapeAttr(symKey)}" data-field="addresses" aria-label="${escapeAttr(statusAriaLabel("Addresses", addrStatus))}">${dualText(addr.text, addr.short)}</button></td>
-      <td><button type="button" class="status detail-trigger ${tx.cls}" data-detail-kind="status" data-symbol="${escapeAttr(symKey)}" data-field="transactions" aria-label="${escapeAttr(statusAriaLabel("Transactions", txStatus))}">${dualText(tx.text, tx.short)}</button></td>
-      <td class="trend-cell">${(() => {
-        const t = priceTrend(coin);
-        const detail = priceTrendDetail(coin);
-        return `<button type="button" class="price-trend detail-trigger ${t.cls}" data-detail='${escapeAttr(JSON.stringify(detail))}' aria-label="${escapeAttr(detail.result)}. ${escapeAttr(detail.why || "")}">${t.arrow}</button>`;
-      })()}</td>
-      <td class="github-cell">${ghCell}</td>
+      <td${capTdAttrs}>${
+        capText === "—"
+          ? `<span class="cell-na" aria-label="No market cap">—</span>`
+          : `<span class="market-cap">${capText}</span>`
+      }</td>
+      <td class="detail-trigger" data-detail-kind="status" data-symbol="${escapeAttr(symKey)}" data-field="signatures" tabindex="0" aria-label="${escapeAttr(statusAriaLabel("Signatures", sigStatus))}"><span class="status ${sig.cls}">${dualText(sig.text, sig.short)}</span></td>
+      <td class="detail-trigger" data-detail-kind="status" data-symbol="${escapeAttr(symKey)}" data-field="addresses" tabindex="0" aria-label="${escapeAttr(statusAriaLabel("Addresses", addrStatus))}"><span class="status ${addr.cls}">${dualText(addr.text, addr.short)}</span></td>
+      <td class="detail-trigger" data-detail-kind="status" data-symbol="${escapeAttr(symKey)}" data-field="transactions" tabindex="0" aria-label="${escapeAttr(statusAriaLabel("Transactions", txStatus))}"><span class="status ${tx.cls}">${dualText(tx.text, tx.short)}</span></td>
+      <td class="trend-cell detail-trigger" data-detail='${trendData}' tabindex="0" aria-label="${trendLabel}"><span class="price-trend ${trend.cls}">${trend.arrow}</span></td>
+      <td${ghTdAttrs}>${
+        gh
+          ? `<span class="repo-star">★</span>`
+          : `<span class="cell-na" aria-label="No GitHub link">—</span>`
+      }</td>
     `;
     body.appendChild(tr);
   }
@@ -1028,7 +1063,8 @@ function bindDetails() {
   // Desktop hover: delay, then floating tip (whole cell, not only text).
   document.addEventListener("pointerover", (e) => {
     // Pull markets on first market-cap hover (buy links after load).
-    if (e.target.closest?.('[data-detail-kind="markets"]')) ensureMarkets();
+    const hoverTrigger = detailTriggerFromEvent(e.target);
+    if (hoverTrigger?.getAttribute("data-detail-kind") === "markets") ensureMarkets();
     if (tipFrozen || isCoarsePointer()) return;
     if (e.pointerType === "touch" || e.pointerType === "pen") return;
     const el = detailTriggerFromEvent(e.target);

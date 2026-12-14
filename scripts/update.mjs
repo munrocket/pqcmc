@@ -79,7 +79,7 @@ const paths = {
  * First appearance / top-800 churn below that → no AI until they hit top 200.
  *
  * Refresh TTL once eligible:
- *   forced (nForced) → Infinity (never age-stale)
+ *   forced           → 30 days
  *   rank ≤ 50        → 7 days
  *   rank ≤ 200       → 30 days
  */
@@ -90,7 +90,7 @@ function isAiRankEligible(coin) {
 }
 
 function ttlDays(coin) {
-  if (coin.source === "forced") return Infinity;
+  if (coin.source === "forced") return 30;
   const rank = Number(coin.rank);
   if (!Number.isFinite(rank) || rank <= 0) return Infinity;
   if (rank <= 50) return 7;
@@ -425,7 +425,6 @@ function parseCliArgs(argv) {
       const raw = unwrapArgValue(argv[i + 1]);
       if (!raw) throw new Error("Invalid --force value: (empty)");
       forceTicker = raw.toUpperCase();
-      skipMarkets = true;
       i += 1;
       continue;
     }
@@ -433,7 +432,6 @@ function parseCliArgs(argv) {
       const raw = unwrapArgValue(arg.slice("--force=".length));
       if (!raw) throw new Error(`Invalid ${arg}`);
       forceTicker = raw.toUpperCase();
-      skipMarkets = true;
       continue;
     }
     if (arg === "--concurrency" || arg === "--jobs") {
@@ -495,16 +493,91 @@ async function runCheck(symbol, nameHint) {
     coingeckoId: known?.coingeckoId || null,
   };
 
+  const ai = await readJson(paths.ai, {});
+  const previous = ai[sym.toLowerCase()] || null;
   const todayIso = new Date().toISOString();
   // Quiet until analyzeCoinWithXai prints the shaped JSON result.
   const statuses = await analyzeCoinWithXai(XAI_API_KEY, coin, todayIso, {
     logExchange: true,
+    previous,
   });
 
-  const ai = await readJson(paths.ai, {});
   ai[sym.toLowerCase()] = statuses;
   // persist without chatter — result already printed by analyzeCoinWithXai
   await writeJson(paths.ai, ai);
+}
+
+/**
+ * Force-refresh AI for one ticker already on the site list.
+ * Updates ai.json + that coin's lean PQ fields in coins.json only.
+ * Does not refresh markets, stats, sources, logos, github, or CMC listings.
+ */
+async function runForce(symbol) {
+  const XAI_API_KEY = process.env.XAI_API_KEY;
+  if (!XAI_API_KEY) throw new Error("Missing secret: XAI_API_KEY");
+
+  const sym = String(symbol || "").toUpperCase();
+  if (!sym) throw new Error("--force requires a ticker symbol");
+
+  const rows = await readJson(paths.coins, []);
+  if (!Array.isArray(rows) || rows.length === 0) {
+    throw new Error("--force requires a non-empty data/coins.json");
+  }
+  const forcedList = await readJson(paths.forced, { coins: [] });
+  const forced =
+    (forcedList.coins || []).find(
+      (c) => String(c.symbol || "").toUpperCase() === sym
+    ) || null;
+  let rowIdx = findRowIndexBySymbol(rows, sym);
+  if (rowIdx < 0 && forced) {
+    rows.push(
+      buildCoinRow(
+        {
+          source: "forced",
+          rank: null,
+          cmcId: null,
+          symbol: forced.symbol,
+          name: forced.name,
+          cmcSlug: null,
+          coingeckoId: forced.coingeckoId || null,
+          cmcLogoUrl: null,
+        },
+        { statuses: null, marketCapUpdatedAt: null }
+      )
+    );
+    rowIdx = rows.length - 1;
+  }
+  if (rowIdx < 0) {
+    throw new Error(`--force=${sym} not found in coins.json / forced list`);
+  }
+
+  const row = rows[rowIdx];
+  const coin = {
+    symbol: String(row.symbol || sym).toUpperCase(),
+    name: row.name || forced?.name || sym,
+    source: normalizeSource(row.source) || (forced ? "forced" : "top800"),
+    rank: row.rank ?? null,
+    cmcId: null,
+    cmcSlug: row.cmcSlug || null,
+    coingeckoId: forced?.coingeckoId || row.coingeckoId || null,
+  };
+
+  const key = coin.symbol.toLowerCase();
+  const ai = await readJson(paths.ai, {});
+  const previous = ai[key] || null;
+  const todayIso = new Date().toISOString();
+  const statuses = await analyzeCoinWithXai(XAI_API_KEY, coin, todayIso, {
+    logExchange: true,
+    previous,
+  });
+
+  ai[key] = statuses;
+  await writeJson(paths.ai, ai);
+
+  applyLeanStatusesToRow(rows[rowIdx], statuses);
+  rows[rowIdx] = orderCoinRow(rows[rowIdx]);
+  // Write coins.json only — leave markets.json / stats.json / sources.json alone.
+  await writeJson(paths.coins, sortRows(rows));
 }
 
 /** Cap-distribution pie → favicon.svg + favicon.ico */
@@ -718,7 +791,7 @@ async function persistAi(ai, note) {
 
 /**
  * Refresh market caps: CMC verified → CMC unverified → keep prior → CoinGecko.
- * CMC chart baselines are skipped when skipBaseline is true (--skip / --force).
+ * CMC chart baselines are skipped when skipBaseline is true (--skip).
  */
 async function refreshRowMarketCaps(apiKey, rows, { skipBaseline = false } = {}) {
   const stubs = rows.map((r) => ({
@@ -1101,38 +1174,31 @@ async function main() {
     await runCheck(checkTicker, checkName);
     return { skipBeforeDeploy: true };
   }
+  if (forceTicker) {
+    if (skipMarkets || noAi || onlyCoingecko || updateFavicon) {
+      throw new Error("Cannot combine --force with --skip / --no-ai / --only-coingecko / --update-favicon");
+    }
+    if (checkName) {
+      throw new Error("--name requires --check=TICKER (not --force)");
+    }
+    await runForce(forceTicker);
+    return { skipBeforeDeploy: true };
+  }
   if (checkName && !checkTicker) {
     throw new Error("--name requires --check=TICKER");
   }
-  if (onlyCoingecko && (forceTicker || skipMarkets || noAi)) {
-    throw new Error("Cannot combine --only-coingecko with --force / --skip / --no-ai");
+  if (onlyCoingecko && (skipMarkets || noAi)) {
+    throw new Error("Cannot combine --only-coingecko with --skip / --no-ai");
   }
-  if (noAi && forceTicker) {
-    throw new Error("Cannot combine --no-ai with --force");
-  }
-
-  const quietAi = Boolean(forceTicker);
-  const log = (...args) => {
-    if (!quietAi) console.log(...args);
-  };
-  /** Mute console.log for --force until the AI result is printed. */
-  const muteLog = () => {
-    if (!quietAi) return () => {};
-    const orig = console.log;
-    console.log = () => {};
-    return () => {
-      console.log = orig;
-    };
-  };
 
   // Favicon refresh runs at the start (forced or once/month by mtime).
   const faviconStale = await faviconNeedsMonthlyRefresh();
   const needFavicon = updateFavicon || faviconStale;
-  if (needFavicon && !quietAi) {
+  if (needFavicon) {
     const reason = updateFavicon ? "--update-favicon" : "mtime older than 30 days";
     await updateFaviconFromStats(await readJson(paths.stats, null), reason);
-  } else if (!needFavicon) {
-    log("[favicon] up to date (< 30 days), skip");
+  } else {
+    console.log("[favicon] up to date (< 30 days), skip");
   }
   // Bare --update-favicon: regenerate icons and exit (no API keys).
   if (updateFavicon && process.argv.slice(2).every((a) => a === "--update-favicon")) {
@@ -1169,14 +1235,12 @@ async function main() {
     throw new Error("Missing secret: CMC_API_KEY (needed for market-cap fallback)");
   }
   if (XAI_API_KEY) {
-    log(
+    console.log(
       `[env] XAI_API_KEY loaded (${XAI_API_KEY.slice(0, 8)}… len=${XAI_API_KEY.length})`
     );
   }
   if (noAi) {
     console.log("[ai] --no-ai: skipping all AI checks");
-  } else if (forceTicker) {
-    // Quiet until AI result is printed.
   } else if (skipMarkets) {
     console.log(
       skip > 0
@@ -1184,7 +1248,7 @@ async function main() {
         : `[skip] --skip=0: reusing markets.json; AI for all due coins`
     );
   }
-  if (!noAi) log(`[ai] concurrency=${concurrency}`);
+  if (!noAi) console.log(`[ai] concurrency=${concurrency}`);
 
   await mkdir(LOGO_DIR, { recursive: true });
 
@@ -1194,13 +1258,11 @@ async function main() {
 
   let merged;
   let rows;
-  const unmute = muteLog();
-  try {
 
   if (skipMarkets) {
     if (!Array.isArray(previousCoins) || previousCoins.length === 0) {
       throw new Error(
-        "--skip/--force requires a non-empty data/coins.json (run once without --skip)"
+        "--skip requires a non-empty data/coins.json (run once without --skip)"
       );
     }
     rows = previousCoins.map((row) => ({ ...row }));
@@ -1282,12 +1344,12 @@ async function main() {
   await persistCoins(rows, "after logos");
 
   // Market caps: CMC verified → CMC unverified → CoinGecko.
-  // CMC chart baselines only on a full run (not --skip / --force).
+  // CMC chart baselines only on a full run (not --skip).
   await refreshRowMarketCaps(CMC_API_KEY, rows, { skipBaseline: skipMarkets });
 
   // GitHub: existing → CMC → (CoinGecko later, after AI).
   await backfillGithubFromCmc(CMC_API_KEY, rows, forcedBySymbol);
-  // --skip / --force: reuse markets.json; do not scrape exchanges.
+  // --skip: reuse markets.json; do not scrape exchanges.
   if (!skipMarkets) {
     await appendMissingBuyMarkets(rows, marketsBySymbol);
   } else {
@@ -1315,27 +1377,14 @@ async function main() {
   const forcedFirst = merged.filter((coin) =>
     forcedKeys.has(coin.symbol.toLowerCase())
   );
-  let aiOrder = [
+  const aiOrder = [
     ...forcedFirst,
     ...merged.filter((coin) => !forcedKeys.has(coin.symbol.toLowerCase())),
   ];
-
-  if (forceTicker) {
-    aiOrder = aiOrder.filter(
-      (coin) => coin.symbol.toUpperCase() === forceTicker
-    );
-    if (aiOrder.length === 0) {
-      throw new Error(
-        `--force=${forceTicker} not found in coins.json / forced list`
-      );
-    }
-    console.log(`[ai] force-checking ${forceTicker} only`);
-  } else {
-    console.log(
-      `[ai] scanning ${aiOrder.length} coins for AI work ` +
-        `(forced first: ${forcedFirst.length})`
-    );
-  }
+  console.log(
+    `[ai] scanning ${aiOrder.length} coins for AI work ` +
+      `(forced first: ${forcedFirst.length})`
+  );
 
   const jobs = [];
   let skippedByFlag = 0;
@@ -1347,18 +1396,16 @@ async function main() {
     const key = coin.symbol.toLowerCase();
     const cached = ai[key];
     const ttl = ttlDays(coin);
-    const eligible = forceTicker || isAiRankEligible(coin);
+    const eligible = isAiRankEligible(coin);
 
-    // Rank > 200: no AI until they enter top 200 (forced / --force always ok).
-    // Once eligible: first check, then 30d (≤200) / 7d (≤50) refresh.
+    // Rank > 200: no AI until they enter top 200 (forced always ok).
+    // Once eligible: first check, then 30d (forced / ≤200) / 7d (≤50) refresh.
     const stale = isStale(cached?.lastCheckedAt, ttl);
     const plannedSoon = nearPlannedDate(cached);
     const unchecked = needsFirstAiCheck(cached);
-    const needAi = forceTicker
-      ? true
-      : eligible && (unchecked || stale || plannedSoon);
+    const needAi = eligible && (unchecked || stale || plannedSoon);
     // --skip never bypasses eligible coins that still say "No AI check yet."
-    const skipByFlag = !forceTicker && eligible && !unchecked && step < skip;
+    const skipByFlag = eligible && !unchecked && step < skip;
 
     if (needAi && !skipByFlag) {
       jobs.push({ coin, key });
@@ -1426,18 +1473,17 @@ async function main() {
         let statuses = ai[key];
         try {
           statuses = await analyzeCoinWithXai(XAI_API_KEY, coin, todayIso, {
-            logExchange: Boolean(forceTicker),
+            logExchange: false,
+            previous: ai[key] || null,
           });
           applyStatuses(coin.symbol, key, statuses, true);
           aiDone += 1;
-          if (!forceTicker) {
-            console.log(
-              `[ai] ${n} ${coin.symbol} done ` +
-                `${formatStatusLog("sig", statuses.signatures)} ` +
-                `${formatStatusLog("addr", statuses.addresses)} ` +
-                `${formatStatusLog("tx", statuses.transactions)}`
-            );
-          }
+          console.log(
+            `[ai] ${n} ${coin.symbol} done ` +
+              `${formatStatusLog("sig", statuses.signatures)} ` +
+              `${formatStatusLog("addr", statuses.addresses)} ` +
+              `${formatStatusLog("tx", statuses.transactions)}`
+          );
         } catch (err) {
           console.error(`[ai] ${n} ${coin.symbol} failed: ${err.message}`);
           if (isFatalAiAuthError(err)) {
@@ -1477,47 +1523,27 @@ async function main() {
 
   if (fatalAiError) throw fatalAiError;
 
-  log(`[ai] finished: checked=${aiDone} skipped=${aiSkipped} failed=${aiFailed}`);
+  console.log(`[ai] finished: checked=${aiDone} skipped=${aiSkipped} failed=${aiFailed}`);
   await persistAi(ai, "final");
   await persistMarkets(marketsBySymbol, "final");
   await persistCoins(rows, "final");
   // After market scrape (+ AI), before CoinGecko github backfill.
   const stats = await writeCapitalizationDistribution(rows, ai);
   // Refresh favicon again with fresh stats when this run requested/needed it.
-  if (needFavicon && !quietAi) {
+  if (needFavicon) {
     await updateFaviconFromStats(stats, "fresh stats");
   }
-  // Slow CG github last — skip on --force (AI-only).
-  if (!forceTicker) {
-    await backfillGithubFromCoingecko(rows, forcedBySymbol);
-  }
-  log(`[done] ${rows.length} coins`);
-  } finally {
-    unmute();
-  }
+  await backfillGithubFromCoingecko(rows, forcedBySymbol);
+  console.log(`[done] ${rows.length} coins`);
 }
 
 main()
   .then(async (result) => {
     if (result?.skipBeforeDeploy) return;
     // Refresh sitemap + IndexNow after every successful update run.
-    // Stay quiet on --force (result already printed).
-    const quietForce = process.argv.slice(2).some(
-      (a) => a === "--force" || a.startsWith("--force=")
-    );
     try {
       const { runBeforeDeploy } = await import("./before-deploy.mjs");
-      if (quietForce) {
-        const orig = console.log;
-        console.log = () => {};
-        try {
-          await runBeforeDeploy();
-        } finally {
-          console.log = orig;
-        }
-      } else {
-        await runBeforeDeploy();
-      }
+      await runBeforeDeploy();
     } catch (err) {
       console.warn(`[before-deploy] skipped: ${err.message}`);
     }

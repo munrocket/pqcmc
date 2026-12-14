@@ -45,8 +45,46 @@ function collectCitations(body) {
   return [...new Set(urls)];
 }
 
-export async function analyzeCoinWithXai(apiKey, coin, todayIso, { logExchange = false } = {}) {
+function formatPreviousAnalysis(previous) {
+  if (!previous || typeof previous !== "object") return "";
+  const fields = ["signatures", "addresses", "transactions"];
+  const hasAny = fields.some((f) => previous[f] && typeof previous[f] === "object");
+  if (!hasAny) return "";
+
+  const slim = {};
+  for (const f of fields) {
+    const v = previous[f];
+    if (!v || typeof v !== "object") continue;
+    slim[f] = {
+      status: v.status === "yes" ? "yes" : "no",
+      plannedDate: v.plannedDate || null,
+      nore: v.nore || null,
+      sources: Array.isArray(v.sources) ? v.sources.filter(Boolean).slice(0, 6) : [],
+    };
+  }
+  const checkedAt = previous.lastCheckedAt || previous.signatures?.checkedAt || null;
+  return `
+
+Previous analysis${checkedAt ? ` (checkedAt ${checkedAt})` : ""} — treat as a starting point, not ground truth:
+${JSON.stringify(slim, null, 2)}
+
+When re-analyzing:
+- Keep prior conclusions that still match current public evidence.
+- Update status, plannedDate, nore, and sources when newer public information changes them.
+- Prefer newer/primary sources over outdated ones; drop dead or superseded URLs.
+- Do not invent changes; if nothing material changed, refine wording only as needed.
+`.trimEnd();
+}
+
+export async function analyzeCoinWithXai(
+  apiKey,
+  coin,
+  todayIso,
+  { logExchange = false, previous = null } = {}
+) {
   if (!apiKey) throw new Error("XAI_API_KEY is required");
+
+  const previousBlock = formatPreviousAnalysis(previous);
 
   const prompt = `
 You are evaluating blockchain post-quantum transition readiness for ${coin.name} (${coin.symbol}).
@@ -54,20 +92,26 @@ Return JSON only. No markdown.
 
 Schema:
 {
-  "signatures": { "status": "yes-from-genesis" | "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] },
-  "addresses": { "status": "yes-from-genesis" | "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] },
-  "transactions": { "status": "yes-from-genesis" | "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] }
+  "signatures": { "status": "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] },
+  "addresses": { "status": "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] },
+  "transactions": { "status": "yes" | "no", "plannedDate": "YYYY-MM-DD or null", "nore": "short reason", "sources": ["url1", "url2"] }
 }
 
 Rules:
+- status "yes" = PQ crypto is already the default production path for that field (including from genesis).
+- status "no" = production still depends on classical crypto for that field.
+- Judge each field separately:
+  - signatures: production schemes that authorize spends, accounts, or consensus/validator signatures relevant to this asset.
+  - addresses: production address/account format built from PQ public keys or PQ-native IDs. Hashing a classical pubkey (P2PKH-style) is still "no".
+  - transactions: production tx authorization/verification uses PQ signatures—not PQ only in TLS, bridging, or unrelated subsystems.
+- Post-quantum examples: ML-DSA, SLH-DSA, LMS, XMSS, WOTS/WOTS+, Falcon/FN-DSA, and other NIST/hash-based/lattice signature schemes used for that field.
+- Not post-quantum: secp256k1, RSA, ECDSA, EdDSA/Ed25519, Schnorr, BLS, and other classical EC/RSA auth. KEMs alone (ML-KEM, X25519, etc.) do not make any field "yes".
+- If several algos are supported, the default production path must be PQ. Hybrid classical+PQ that still requires the PQ component to authorize counts as "yes"; opt-in PQ with classical default is "no".
+- Tokens/smart contracts inherit the host chain's auth for these fields. An L2/rollup is judged on its own user-facing production auth, not only its settlement L1.
 - Use recent public information and include source URLs for each field.
-- If you find an announced migration date, set plannedDate.
-- Consider post-quantum algos ML-KEM, ML-DSA, SLH-DSA, LMS, XMSS etc.
-- Consider not post-quantum algos Secp256k1, SHA, RSA, ECDSA, Ed25519, X25519, AES, ChaCha20 etc.
-- status yes means already post-quantum algos in production. For smart-contract/PQ-L2 on PQ underlying blockchain. If blockchain supports several algorithms, PQ algo should be by defalut.
-- status no means not post-quantum yet. Smart-contract/L2 on vulnerable blockchain.
+- If you find an announced migration date (and status is still no), set plannedDate; otherwise null.
 - Keep nore concise and factual.
-- Today is ${todayIso}.
+- Today is ${todayIso}.${previousBlock}
 `.trim();
 
   const body = await fetchJsonWithRetry(

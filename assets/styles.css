@@ -581,8 +581,8 @@ td {
   color: var(--table-text);
 }
 
-#coinsTable .market-buy:hover,
-#coinsTable .repo-star:hover {
+#coinsTable td.market-buy:hover .market-cap,
+#coinsTable td.detail-trigger:hover .repo-star {
   color: #27272a;
 }
 
@@ -710,7 +710,6 @@ tr:hover td {
   display: inline-block;
   text-align: center;
   letter-spacing: 0.01em;
-  cursor: pointer;
   color: inherit;
 }
 
@@ -968,7 +967,6 @@ body.tip-scroll-lock {
   font: inherit;
   font-size: 1.15rem;
   line-height: 1;
-  cursor: help;
   /* Stroke equalizes Inter arrow glyphs with table text. */
   -webkit-text-stroke: 0.35px currentColor;
   paint-order: stroke fill;
@@ -1024,19 +1022,47 @@ body.tip-scroll-lock {
   color: var(--on-dark-muted);
 }
 
-.market-buy {
-  color: var(--text);
-  text-decoration: none;
+#coinsTable tbody td.detail-trigger {
+  cursor: pointer;
+}
+
+#coinsTable tbody td.detail-trigger.market-buy {
   cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23e5e7eb' stroke='%23111111' stroke-width='1' d='M7 18c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM7.2 14h9.5c.8 0 1.5-.5 1.7-1.3L20.5 6H5.2L4.3 3H1v2h2l3.6 7.6L5.2 15c-.2.4-.2.8 0 1.2.3.5.8.8 1.4.8H19v-2H7.4l.6-1.2z'/%3E%3C/svg%3E") 2 2, pointer;
 }
 
-.market-buy:hover {
+#coinsTable tbody td.detail-trigger.trend-cell {
+  cursor: help;
+}
+
+#coinsTable tbody td.detail-trigger .status,
+#coinsTable tbody td.detail-trigger .price-trend,
+#coinsTable tbody td.detail-trigger .repo-star,
+#coinsTable tbody td.detail-trigger .market-cap,
+#coinsTable tbody td.detail-trigger .coin-name,
+#coinsTable tbody td.detail-trigger .coin-cell,
+#coinsTable tbody td.detail-trigger .logo {
+  cursor: inherit;
+}
+
+.market-buy {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.market-buy:hover,
+.market-buy:hover .market-cap {
   color: #1d4ed8;
 }
 
 .repo-star {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
   color: #94a3b8;
   text-decoration: none;
+  font: inherit;
   font-size: 1.15rem;
   line-height: 1;
   transition: color 0.15s ease;

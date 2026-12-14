@@ -24,11 +24,19 @@
     "marketCapUsd": 180452443910,
     "priceUsd": 1475.49,
     "priceBaselineUsd": 1645.22,
+<<<<<<< Updated upstream
     "marketCapUpdatedAt": "2026-12-13",
     "signatures": "no",
     "addresses": "no",
     "transactions": "no",
     "lastCheckedAt": "2026-12-12",
+=======
+    "marketCapUpdatedAt": "2026-12-07",
+    "signatures": "2027-06-30",
+    "addresses": "no",
+    "transactions": "2027-06-30",
+    "lastCheckedAt": "2026-12-14",
+>>>>>>> Stashed changes
     "source": "top800"
   },
   {

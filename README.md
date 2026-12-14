@@ -27,14 +27,14 @@ Data pipeline:
 2. Merge forced PQ list from `data/coins-forced.json` (skip if already listed).
 3. Refresh market caps + GitHub links from CoinMarketCap.
 4. Decide which coins need xAI refresh:
-   - stale cache by rank TTL,
+   - stale cache by rank / forced TTL,
    - planned transitions nearing date,
    - newly detected by script diff (not AI),
-   - forced-list coins on first appearance only (TTL infinity).
-5. Run xAI checks and save cache.
+   - forced-list coins on first appearance and every ~30 days.
+5. Run xAI checks (passing prior `ai.json` result into the prompt) and save cache.
 
 TTL rules (`nForced` = size of forced list; listing fetch is `800 − nForced + 1`):
-- forced coins: infinity (never age-stale)
+- forced coins: 30 days
 - CMC rank ≤ 50: 7 days
 - CMC rank ≤ 200: 30 days
 - else: infinity (never age-stale)
@@ -43,7 +43,7 @@ AI runner is token hungry and script time consuming:
 - check script on one coin befor full update
 
 ## Flags update.mjs
-* --force=TICKER, force only one ticker (must already be in coins.json / coins-forced.json)
+* --force=TICKER, force AI for one ticker only (updates `ai.json` + that coin’s lean fields in `coins.json`; does not refresh markets / stats / sources)
 * --check=TICKER [--name="Full Name"], one-off AI check for any project (prints result, writes `data/ai.json` only; does not add to the site list)
 * --no-ai, for development update witout ai
 * --skip=n, skip n tickers
