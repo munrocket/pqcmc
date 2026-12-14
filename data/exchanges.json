@@ -1098,5 +1098,10 @@
     "shortname": "secondbtc",
     "name": "SecondBTC",
     "url": "https://secondbtc.com/"
+  },
+  "coincola": {
+    "shortname": "coincola",
+    "name": "CoinCola",
+    "url": "https://www.coincola.com/"
   }
 }

@@ -998,6 +998,18 @@
     "xt",
     "cex-io"
   ],
+  "based": [
+    "coinbase-exchange",
+    "okx",
+    "bybit",
+    "binance-alpha",
+    "kraken",
+    "bingx",
+    "bithumb",
+    "toobit",
+    "xt",
+    "ourbit"
+  ],
   "bat": [
     "binance",
     "upbit",
@@ -4302,6 +4314,18 @@
   "minima": [
     "mexc",
     "xt"
+  ],
+  "mira": [
+    "binance",
+    "upbit",
+    "gate",
+    "bitget",
+    "kucoin",
+    "kraken",
+    "binance-tr",
+    "bithumb",
+    "xt",
+    "toobit"
   ],
   "mlk": [
     "upbit",

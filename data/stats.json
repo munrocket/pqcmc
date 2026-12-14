@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-13T16:14:48.507Z",
+  "generatedAt": "2026-12-14T17:41:43.367Z",
   "title": "Capitalization distribution",
-  "totalMarketCapUsd": 1780359724494,
+  "totalMarketCapUsd": 1751826492309,
   "coinsWithMarketCap": 800,
-  "greenUsd": 184903545,
-  "blueUsd": 67081197,
-  "yellowUsd": 55799643389,
-  "redUsd": 1724067651426,
-  "otherUsd": 240444937,
-  "greenPct": 0.010385740727343844,
-  "bluePct": 0.003767845120123985,
-  "yellowPct": 3.134178032748912,
-  "redPct": 96.83816296821706,
-  "otherPct": 0.013505413186559102
+  "greenUsd": 192287024,
+  "blueUsd": 64778333,
+  "yellowUsd": 232086310707,
+  "redUsd": 1519239218978,
+  "otherUsd": 243897267,
+  "greenPct": 0.010976373792963682,
+  "bluePct": 0.0036977596402608757,
+  "yellowPct": 13.248247570516986,
+  "redPct": 86.72315584036878,
+  "otherPct": 0.01392245568101499
 }
