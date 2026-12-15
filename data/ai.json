@@ -976,46 +976,46 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2026-12-19",
-      "nore": "MainNet default remains Ed25519/ECDSA. Canton 3.7.7 makes ML-DSA-65 generally available but not the default; the Dec 19 Global Synchronizer LSU only enables opt-in node, wallet, and party signing.",
-      "checkedAt": "2026-12-14T17:39:36.311Z",
+      "nore": "As of 2026-12-15, MainNet default remains Ed25519/ECDSA. Canton 3.7.7 makes ML-DSA-65 generally available but not the default; the Dec 19 Global Synchronizer LSU only enables opt-in node, wallet, and party signing.",
+      "checkedAt": "2026-12-15T21:52:44.596Z",
       "sources": [
         "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
         "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
         "https://docs.canton.network/global-synchronizer/reference/crypto-schemes",
         "https://docs.canton.network/global-synchronizer/release-notes/splice",
-        "https://www.btcc.com/en-US/news/deep-article/16039",
-        "https://docs.canton.network/overview/learn/cryptographic-keys"
+        "https://docs.canton.network/overview/learn/cryptographic-keys",
+        "https://bsc.news/news/canton-network-cc-ml-dsa-65-test"
       ]
     },
     "addresses": {
       "status": "no",
       "plannedDate": "2026-12-19",
-      "nore": "Party IDs are fingerprints of namespace public keys, Ed25519 or ECDSA by default. ML-DSA party keys are opt-in from 2026-12-19, and namespace root keys cannot be rotated in place.",
-      "checkedAt": "2026-12-14T17:39:36.311Z",
+      "nore": "Party and node IDs are fingerprints of namespace root public keys, Ed25519 or ECDSA by default. ML-DSA party keys are opt-in from the 2026-12-19 MainNet LSU, and namespace root keys cannot be rotated in place.",
+      "checkedAt": "2026-12-15T21:52:44.596Z",
       "sources": [
         "https://docs.canton.network/global-synchronizer/deployment/identity-management",
         "https://docs.canton.network/overview/reference/topology",
+        "https://docs.canton.network/overview/learn/cryptographic-keys",
         "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
         "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
-        "https://www.btcc.com/en-US/news/deep-article/16039",
-        "https://docs.canton.network/global-synchronizer/reference/crypto-schemes"
+        "https://bsc.news/news/canton-network-cc-ml-dsa-65-test"
       ]
     },
     "transactions": {
       "status": "no",
       "plannedDate": "2026-12-19",
-      "nore": "Daml submissions and validator signatures still use Ed25519/ECDSA by default. The Dec 19 LSU enables optional ML-DSA-65 authorization; nodes keep their current signing default unless reconfigured.",
-      "checkedAt": "2026-12-14T17:39:36.311Z",
+      "nore": "Daml submissions and validator/sequencer signatures still use Ed25519/ECDSA by default. The Dec 19 LSU enables optional ML-DSA-65 authorization; nodes keep their current signing default unless reconfigured.",
+      "checkedAt": "2026-12-15T21:52:44.596Z",
       "sources": [
         "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
         "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
         "https://docs.canton.network/global-synchronizer/release-notes/splice",
-        "https://docs.canton.network/overview/reference/external-party",
-        "https://www.btcc.com/en-US/news/deep-article/16039",
-        "https://docs.canton.network/global-synchronizer/reference/crypto-schemes"
+        "https://docs.canton.network/overview/learn/cryptographic-keys",
+        "https://docs.canton.network/global-synchronizer/reference/crypto-schemes",
+        "https://bsc.news/news/canton-network-cc-ml-dsa-65-test"
       ]
     },
-    "lastCheckedAt": "2026-12-14T17:39:36.311Z"
+    "lastCheckedAt": "2026-12-15T21:52:44.596Z"
   },
   "usdg": {
     "signatures": {
@@ -1444,44 +1444,44 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2026-12-17",
-      "nore": "Default account signatures remain Sr25519, with Ed25519 and EVM ECDSA still classical. ML-DSA-65, Falcon-512, and Falcon-1024 are opt-in, not default. Aura/GRANDPA consensus keys are scheduled to switch to ML-DSA-44 (also ML-DSA-65/87 or SLH-DSA-SHAKE-128s) on 2026-12-17 and have not switched yet.",
-      "checkedAt": "2026-12-14T17:40:28.179Z",
+      "nore": "Default account signatures remain Sr25519, with Ed25519 and EVM ECDSA still classical. ML-DSA-65, Falcon-512, and Falcon-1024 are opt-in. Aura/GRANDPA PQ keys (ML-DSA-44 default preset, also ML-DSA-65/87 or SLH-DSA-SHAKE-128s) shipped dormant in runtime 501 and have not rotated; the announced consensus switch is still 2026-12-17.",
+      "checkedAt": "2026-12-15T21:53:51.810Z",
       "sources": [
         "https://www.bittensor.com/docs/guides/wallet-crypto-types",
+        "https://www.bittensor.com/releases/v500-upgrade",
         "https://github.com/RaoFoundation/subtensor/pull/3397",
-        "https://bsc.news/news/bittensor-tao-post-quantum-block-keys-december-17",
-        "https://defillama.com/quantum-readiness/bittensor",
-        "https://www.quantumcrypto.dev/news/2026-12-10-bittensor-dec-17-pq-consensus-switch/",
-        "https://chainfreeze.com/news/2026/12/bittensor-sets-december-17-post-quantum-key-switch"
+        "https://x.com/opentensor/status/2131169626608267374",
+        "https://bittensor.ai/docs/reference/accounts/accounts-identities-list",
+        "https://bittensor.ai/learn/staking/post-quantum-accounts"
       ]
     },
     "addresses": {
       "status": "no",
-      "nore": "Default SS58 addresses are the 32-byte Sr25519/Ed25519 public key. Opt-in ML-DSA/Falcon accounts use a Blake2-256 account id from a PQ key commitment, not the production default, and no default-address migration date is announced.",
-      "checkedAt": "2026-12-14T17:40:28.179Z",
+      "nore": "Default SS58 addresses are the 32-byte Sr25519/Ed25519 public key. Opt-in ML-DSA/Falcon accounts use a Blake2-256 account id from a PQ key commitment, not the production default. In-place PQ binding keeps the classical address, and no default-address migration date is announced.",
+      "checkedAt": "2026-12-15T21:53:51.810Z",
       "sources": [
         "https://www.bittensor.com/docs/guides/wallet-crypto-types",
         "https://www.bittensor.com/docs/design/ml-dsa-accounts-spec",
-        "https://defillama.com/quantum-readiness/bittensor",
-        "https://www.quantumcrypto.dev/news/2026-12-10-bittensor-dec-17-pq-consensus-switch/",
-        "https://chainfreeze.com/news/2026/12/bittensor-sets-december-17-post-quantum-key-switch",
-        "https://www.cyberkendra.com/quantum-safe/bittensor"
+        "https://www.bittensor.com/docs/concepts/wallets",
+        "https://bittensor.ai/learn/staking/post-quantum-accounts",
+        "https://bittensor.ai/docs/reference/accounts/accounts-identities-list",
+        "https://bt365.ai/articles/is-bittensor-tao-quantum-resistant/"
       ]
     },
     "transactions": {
       "status": "no",
-      "nore": "Native transfers, staking, and EVM transactions still default to Sr25519 or secp256k1 ECDSA. PQ-signed transactions are opt-in; the reversible classical-spend freeze has no date. The 2026-12-17 switch covers consensus keys only.",
-      "checkedAt": "2026-12-14T17:40:28.179Z",
+      "nore": "Native transfers, staking, and EVM transactions still default to Sr25519, Ed25519, or secp256k1 ECDSA. PQ-signed transactions are opt-in; in-place PQ binding has no released signer, and the reversible classical-spend freeze is off with no date. The 2026-12-17 switch covers consensus keys only.",
+      "checkedAt": "2026-12-15T21:53:51.810Z",
       "sources": [
         "https://www.bittensor.com/docs/guides/wallet-crypto-types",
+        "https://www.bittensor.com/releases/v500-upgrade",
+        "https://bittensor.ai/learn/staking/post-quantum-accounts",
         "https://github.com/RaoFoundation/subtensor/pull/3397",
-        "https://bsc.news/news/bittensor-tao-post-quantum-block-keys-december-17",
-        "https://www.quantumcrypto.dev/news/2026-12-10-bittensor-dec-17-pq-consensus-switch/",
-        "https://chainfreeze.com/news/2026/12/bittensor-sets-december-17-post-quantum-key-switch",
-        "https://www.cyberkendra.com/quantum-safe/bittensor"
+        "https://bittensor.ai/docs/reference/accounts/accounts-identities-list",
+        "https://bt365.ai/articles/is-bittensor-tao-quantum-resistant/"
       ]
     },
-    "lastCheckedAt": "2026-12-14T17:40:28.179Z"
+    "lastCheckedAt": "2026-12-15T21:53:51.810Z"
   },
   "cro": {
     "signatures": {
@@ -2840,46 +2840,46 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "Zone guardians already sign with ML-DSA, but default user-spend and validator consensus signatures are still classical. End-to-end PQ target remains 2027-02-05; the Dec 18 Gingerbread fork has not landed.",
-      "checkedAt": "2026-12-14T17:41:43.333Z",
+      "nore": "Zone guardians already sign with ML-DSA, but default user spends use ECDSA secp256k1 and validator consensus is still classical. End-to-end target remains 2027-02-05; the Dec 18 Gingerbread fork has not activated.",
+      "checkedAt": "2026-12-15T21:55:04.985Z",
       "sources": [
         "https://x.com/LayerZero_Core/status/2129015920853131429",
         "https://docs.layerzero.network/chain/beacon-chain",
         "https://docs.layerzero.network/chain/evm-zone",
-        "https://x.com/LayerZero_Core/status/2131076039451517068",
-        "https://x.com/Joshuwa/status/2129272022504988714",
-        "https://www.certik.com/post-quantum/changelog"
+        "https://x.com/PrimordialAA/status/2128998233129263198",
+        "https://www.tokenpost.com/news/technology/69150",
+        "http://localhost:3077/zero/validators/how-validators-work"
       ]
     },
     "addresses": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "EVM Zone uses Ethereum-style addresses; existing wallets and Safes work unchanged. User custody is not PQ-native. Full migration targeted 2027-02-05.",
-      "checkedAt": "2026-12-14T17:41:43.333Z",
+      "nore": "EVM Zone uses Ethereum-style addresses; existing wallets and contracts work unchanged. User custody is not PQ-native. Full migration targeted 2027-02-05.",
+      "checkedAt": "2026-12-15T21:55:04.985Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
         "https://x.com/LayerZero_Core/status/2129015920853131429",
-        "https://x.com/LayerZero_Core/status/2131076039451517068",
-        "https://x.com/Joshuwa/status/2129272022504988714",
-        "https://www.certik.com/post-quantum/changelog",
-        "https://bestwalletguide.com/en/wallets/layerzero/"
+        "https://x.com/ryanzarick/status/2128552456124588539",
+        "https://www.tokenpost.com/news/technology/69150",
+        "http://localhost:3077/zero/validators/how-validators-work",
+        "https://basehub.org/specifications/base-transactions/"
       ]
     },
     "transactions": {
       "status": "no",
       "plannedDate": "2027-02-05",
       "nore": "User txs are Ethereum types 0/1/2/4, authorized with ECDSA secp256k1. Jolt Pro proofs are PQ, but tx authorization is not. Target 2027-02-05.",
-      "checkedAt": "2026-12-14T17:41:43.333Z",
+      "checkedAt": "2026-12-15T21:55:04.985Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
         "https://x.com/LayerZero_Core/status/2129015920853131429",
-        "https://x.com/LayerZero_Core/status/2131076039451517068",
-        "https://x.com/Joshuwa/status/2129272022504988714",
-        "https://www.certik.com/post-quantum/changelog",
-        "https://bestwalletguide.com/en/wallets/layerzero/"
+        "https://www.tokenpost.com/news/technology/69150",
+        "https://x.com/PrimordialAA/status/2128998233129263198",
+        "http://localhost:3077/zero/validators/how-validators-work",
+        "https://basehub.org/specifications/base-transactions/"
       ]
     },
-    "lastCheckedAt": "2026-12-14T17:41:43.333Z"
+    "lastCheckedAt": "2026-12-15T21:55:04.985Z"
   },
   "xdc": {
     "signatures": {
