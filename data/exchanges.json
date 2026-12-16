@@ -1103,5 +1103,10 @@
     "shortname": "coincola",
     "name": "CoinCola",
     "url": "https://www.coincola.com/"
+  },
+  "nexdax": {
+    "shortname": "nexdax",
+    "name": "NexDAX",
+    "url": "https://nexdax.com/"
   }
 }
