@@ -976,8 +976,8 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2026-12-19",
-      "nore": "As of 2026-12-16, Global Synchronizer MainNet still authorizes with Ed25519/ECDSA. Canton 3.7.7 makes ML-DSA-65 generally available but not the default; the Dec 19 LSU only enables opt-in node, wallet, and party signing.",
-      "checkedAt": "2026-12-16T13:36:30.775Z",
+      "nore": "As of 2026-12-17, Global Synchronizer MainNet still authorizes with Ed25519/ECDSA by default. Canton 3.7.7 makes ML-DSA-65 generally available but not the default; the Dec 19 LSU only enables opt-in node, wallet, and party signing.",
+      "checkedAt": "2026-12-17T08:37:52.165Z",
       "sources": [
         "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
         "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
@@ -991,7 +991,7 @@
       "status": "no",
       "plannedDate": "2026-12-19",
       "nore": "Party and node IDs are fingerprints of namespace root public keys, Ed25519 or ECDSA by default. ML-DSA party keys are opt-in only after the 2026-12-19 MainNet LSU, and namespace root keys cannot be rotated in place.",
-      "checkedAt": "2026-12-16T13:36:30.775Z",
+      "checkedAt": "2026-12-17T08:37:52.165Z",
       "sources": [
         "https://docs.canton.network/global-synchronizer/deployment/identity-management",
         "https://docs.canton.network/overview/reference/topology",
@@ -1005,7 +1005,7 @@
       "status": "no",
       "plannedDate": "2026-12-19",
       "nore": "Daml submissions and validator/sequencer signatures still use Ed25519/ECDSA by default, including session keys. The Dec 19 LSU enables optional ML-DSA-65 authorization; nodes keep their current signing default unless reconfigured.",
-      "checkedAt": "2026-12-16T13:36:30.775Z",
+      "checkedAt": "2026-12-17T08:37:52.165Z",
       "sources": [
         "https://docs.canton.network/global-synchronizer/release-notes/canton-releases/3-7-7",
         "https://canton.foundation/accelerating-canton-networks-post-quantum-roadmap-ml-dsa-activation-in-december-2026/",
@@ -1015,7 +1015,7 @@
         "https://cantonnews.org/canton-sets-december-19-for-post-quantum-signing-on-mainnet"
       ]
     },
-    "lastCheckedAt": "2026-12-16T13:36:30.775Z"
+    "lastCheckedAt": "2026-12-17T08:37:52.165Z"
   },
   "usdg": {
     "signatures": {
@@ -2840,46 +2840,46 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "Guardians already sign with ML-DSA, but default user spends use Ethereum ECDSA secp256k1 and validator consensus is still classical. End-to-end target remains 2027-02-05; Gingerbread (HF 01, Dec 18) has not activated.",
-      "checkedAt": "2026-12-16T13:38:59.918Z",
+      "nore": "Guardians already sign with ML-DSA, but default user spends use Ethereum ECDSA secp256k1 and validator consensus is not yet the planned P-521+ML-DSA-87 hybrid. Gingerbread (Dec 18) has not activated; end-to-end target remains 2027-02-05.",
+      "checkedAt": "2026-12-17T08:38:39.476Z",
       "sources": [
+        "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
         "https://x.com/LayerZero_Core/status/2129015920853131429",
         "https://docs.layerzero.network/chain/evm-zone",
         "https://docs.layerzero.network/chain/beacon-chain",
-        "https://x.com/PrimordialAA/status/2128998233129263198",
-        "https://www.tokenpost.com/news/technology/69150",
+        "https://x.com/LayerZero_Core/status/2133261230374793507",
         "http://localhost:3077/zero/validators/how-validators-work"
       ]
     },
     "addresses": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "EVM Zone uses Ethereum-style addresses; existing wallets and contracts work unchanged. User custody is not PQ-native. Full migration targeted 2027-02-05.",
-      "checkedAt": "2026-12-16T13:38:59.918Z",
+      "nore": "EVM Zone uses Ethereum-style addresses; existing wallets and contracts work unchanged. User accounts are not PQ-native. Full migration targeted 2027-02-05.",
+      "checkedAt": "2026-12-17T08:38:39.476Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
-        "https://x.com/LayerZero_Core/status/2129015920853131429",
-        "https://x.com/ryanzarick/status/2128552456124588539",
-        "https://www.tokenpost.com/news/technology/69150",
+        "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
+        "https://x.com/LayerZero_Core/status/2133261230374793507",
         "http://localhost:3077/zero/validators/how-validators-work",
+        "http://substrate.stackexchange.com/questions/982/why-does-the-all-0-public-key-have-a-known-private-key-in-sr25519-and-ed25519?r=SearchResults",
         "https://appliedpqc.io/blockchains.html"
       ]
     },
     "transactions": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "User txs are Ethereum types 0/1/2/4, authorized with ECDSA secp256k1. Jolt Pro proofs are PQ, but tx authorization is not. Target 2027-02-05.",
-      "checkedAt": "2026-12-16T13:38:59.918Z",
+      "nore": "User txs are Ethereum types 0/1/2/4, authorized with ECDSA secp256k1. Lattice proofs and Guardian ML-DSA do not authorize spends. Target 2027-02-05.",
+      "checkedAt": "2026-12-17T08:38:39.476Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
+        "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
         "https://x.com/LayerZero_Core/status/2129015920853131429",
-        "https://www.tokenpost.com/news/technology/69150",
-        "https://x.com/PrimordialAA/status/2128998233129263198",
+        "https://x.com/LayerZero_Core/status/2133261230374793507",
         "http://localhost:3077/zero/validators/how-validators-work",
-        "https://appliedpqc.io/blockchains.html"
+        "http://substrate.stackexchange.com/questions/982/why-does-the-all-0-public-key-have-a-known-private-key-in-sr25519-and-ed25519?r=SearchResults"
       ]
     },
-    "lastCheckedAt": "2026-12-16T13:38:59.918Z"
+    "lastCheckedAt": "2026-12-17T08:38:39.476Z"
   },
   "xdc": {
     "signatures": {

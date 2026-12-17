@@ -1154,6 +1154,11 @@
     "htx",
     "crypto-com-exchange"
   ],
+  "blast": [
+    "htx",
+    "bitkan",
+    "poloniex"
+  ],
   "bless": [
     "binance-alpha",
     "bitget",
@@ -4637,6 +4642,14 @@
     "xt",
     "bitunix"
   ],
+  "natix": [
+    "kucoin",
+    "gate",
+    "mexc",
+    "digifinex",
+    "cofinex",
+    "bitdelta"
+  ],
   "nbisb": [
     "binance",
     "bingx",
@@ -6016,6 +6029,18 @@
     "kucoin",
     "mexc",
     "htx"
+  ],
+  "sapien": [
+    "binance",
+    "coinbase-exchange",
+    "gate",
+    "bitget",
+    "kraken",
+    "upbit",
+    "kucoin",
+    "lbank",
+    "bingx",
+    "bithumb"
   ],
   "sats": [
     "binance",
