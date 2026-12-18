@@ -1108,5 +1108,10 @@
     "shortname": "nexdax",
     "name": "NexDAX",
     "url": "https://nexdax.com/"
+  },
+  "atlantis-exchange-pro": {
+    "shortname": "atlantis-exchange-pro",
+    "name": "Atlantis Exchange Pro",
+    "url": "https://atlantispro.io/"
   }
 }
