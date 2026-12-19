@@ -2203,44 +2203,44 @@
   "morpho": {
     "signatures": {
       "status": "no",
-      "nore": "Production signatures are ECDSA/secp256k1 (EOA txs, Gnosis Safe, EIP-712 ecrecover). Midnight only documents optional PQ ratifiers; no ML-DSA/SLH-DSA in production and no migration date.",
-      "checkedAt": "2026-12-05T03:52:25.057Z",
+      "nore": "Production spend and governance auth remains ECDSA/secp256k1 (EOA txs, Safe multisigs, EIP-712 ecrecover). Midnight may use other ratifiers, but shipped Price/Rate ratifiers use EIP-712. Action API ML-DSA-65 only signs off-chain response proofs. Base PQ accounts are a non-binding Q1 2027 target, not live; no Morpho default-path date.",
+      "checkedAt": "2026-12-19T08:07:39.997Z",
       "sources": [
-        "https://qrindex.org/projects/morpho/",
-        "https://docs.morpho.org/learn/concepts/midnight/offers/",
+        "https://docs.morpho.org/developers/contracts/midnight-periphery/ratifiers/",
+        "https://docs.morpho.org/api/actions/verify-responses/",
         "https://ethereum.org/roadmap/security/quantum-resistance/",
-        "https://docs.passkeybridge.io/guides/pqc-migration-guide",
-        "https://pqcframework.org/wp-content/uploads/2026/06/applied-quantum-marin-ivezic-pqc-migration-framework-universal-2-1.pdf",
-        "https://docs.morpho.org/governance/morpho-token/"
+        "https://www.base.org/blog/post-quantum-working-group",
+        "https://altcoinsanalysis.com/ethereum-hegota-upgrade-post-quantum-account-migration/",
+        "https://app.morpho.org/arbitrum/variable/0xfc2a80cb390c45e7e79ad24792123fbf5a96d4653db44e29646fa7af159dda7c/usdg-syrupusdg"
       ]
     },
     "addresses": {
       "status": "no",
-      "nore": "MORPHO uses standard Ethereum addresses from secp256k1 keys. No PQ address format; spent EOAs expose long-lived public keys. No Morpho address migration date.",
-      "checkedAt": "2026-12-05T03:52:25.057Z",
+      "nore": "MORPHO uses standard Ethereum addresses from secp256k1 keys, including governance Safes. No PQ address or PQ-native account format. Host-chain plans keep existing addresses and have no fixed migration date.",
+      "checkedAt": "2026-12-19T08:07:39.997Z",
       "sources": [
-        "https://qrindex.org/projects/morpho/",
+        "https://docs.morpho.org/learn/governance/morpho-token/",
+        "https://docs.morpho.org/learn/governance/organization/",
         "https://ethereum.org/roadmap/security/quantum-resistance/",
-        "https://docs.morpho.org/governance/organization/multisigs-and-addresses",
-        "https://docs.passkeybridge.io/guides/pqc-migration-guide",
-        "https://pqcframework.org/wp-content/uploads/2026/06/applied-quantum-marin-ivezic-pqc-migration-framework-universal-2-1.pdf",
-        "https://docs.morpho.org/governance/morpho-token/"
+        "https://altcoinsanalysis.com/ethereum-hegota-upgrade-post-quantum-account-migration/",
+        "https://app.morpho.org/arbitrum/variable/0xfc2a80cb390c45e7e79ad24792123fbf5a96d4653db44e29646fa7af159dda7c/usdg-syrupusdg",
+        "https://app.trustblock.run/project/morpho"
       ]
     },
     "transactions": {
       "status": "no",
-      "nore": "Transfers and protocol actions are ordinary Ethereum transactions authorized by ECDSA. No PQ or hybrid transaction path in production and no announced Morpho migration date.",
-      "checkedAt": "2026-12-05T03:52:25.057Z",
+      "nore": "Transfers and protocol actions are ordinary Ethereum transactions authorized by ECDSA. Action API ML-DSA-65 attests off-chain responses only; the wallet still signs classically. No production PQ or hybrid tx path and no dated Morpho migration.",
+      "checkedAt": "2026-12-19T08:07:39.997Z",
       "sources": [
-        "https://qrindex.org/projects/morpho/",
-        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://docs.morpho.org/api/actions/verify-responses/",
         "https://docs.morpho.org/learn/concepts/midnight/offers/",
-        "https://docs.passkeybridge.io/guides/pqc-migration-guide",
-        "https://pqcframework.org/wp-content/uploads/2026/06/applied-quantum-marin-ivezic-pqc-migration-framework-universal-2-1.pdf",
-        "https://docs.morpho.org/governance/morpho-token/"
+        "https://ethereum.org/roadmap/security/quantum-resistance/",
+        "https://www.base.org/blog/post-quantum-roadmap",
+        "https://altcoinsanalysis.com/ethereum-hegota-upgrade-post-quantum-account-migration/",
+        "https://app.morpho.org/arbitrum/variable/0xfc2a80cb390c45e7e79ad24792123fbf5a96d4653db44e29646fa7af159dda7c/usdg-syrupusdg"
       ]
     },
-    "lastCheckedAt": "2026-12-05T03:52:25.057Z"
+    "lastCheckedAt": "2026-12-19T08:07:39.997Z"
   },
   "mnt": {
     "signatures": {
@@ -2840,27 +2840,27 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "Guardians already sign with ML-DSA, but default user spends use Ethereum ECDSA secp256k1 and validator consensus is not yet the planned P-521+ML-DSA-87 hybrid. Gingerbread is scheduled for 2026-12-18; no public confirmation it changed default auth. End-to-end target remains 2027-02-05.",
-      "checkedAt": "2026-12-18T08:33:36.459Z",
+      "nore": "Guardians already sign with ML-DSA, but default user spends use Ethereum ECDSA secp256k1 and validator consensus is not yet the planned P-521+ML-DSA-87 hybrid. Gingerbread was due 2026-12-18; public docs still describe classical EVM auth and do not confirm a default-auth change. End-to-end target remains 2027-02-05.",
+      "checkedAt": "2026-12-19T08:09:39.063Z",
       "sources": [
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
-        "https://x.com/LayerZero_Core/status/2133261230374793507",
-        "https://x.com/LayerZero_Core/status/2129015920853131429",
         "https://docs.layerzero.network/chain/evm-zone",
         "https://docs.layerzero.network/chain/beacon-chain",
-        "http://substrate.stackexchange.com/questions/982/why-does-the-all-0-public-key-have-a-known-private-key-in-sr25519-and-ed25519?r=SearchResults"
+        "https://x.com/LayerZero_Core/status/2133261230374793507",
+        "https://x.com/LayerZero_Core/status/2129015920853131429",
+        "https://0xzx.com/ja/news/nezspcq"
       ]
     },
     "addresses": {
       "status": "no",
-      "nore": "EVM Zone uses Ethereum-style addresses; existing wallets and contracts work unchanged. Accounts are not built from PQ keys. The 2027-02-05 plan adds PQ signature precompiles, not a PQ-native address format.",
-      "checkedAt": "2026-12-18T08:33:36.459Z",
+      "nore": "EVM Zone uses Ethereum-style addresses; existing wallets and contracts work unchanged. Accounts are not built from PQ keys. The 2027-02-05 plan adds PQ signature precompiles and account abstraction, not a PQ-native address format.",
+      "checkedAt": "2026-12-19T08:09:39.063Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
-        "https://x.com/LayerZero_Core/status/2133261230374793507",
-        "http://substrate.stackexchange.com/questions/982/why-does-the-all-0-public-key-have-a-known-private-key-in-sr25519-and-ed25519?r=SearchResults",
-        "https://1inch.com/tokens/ethereum/zro",
+        "https://layerzero.network/blog/reintroducing-zro",
+        "https://0xzx.com/ja/news/nezspcq",
+        "https://arxiv.org/html/2611.08108v1",
         "https://assets.layerzero.network/pdf/aerie.pdf"
       ]
     },
@@ -2868,17 +2868,17 @@
       "status": "no",
       "plannedDate": "2027-02-05",
       "nore": "User txs are Ethereum types 0/1/2/4, authorized with ECDSA secp256k1. Lattice proofs and Guardian ML-DSA do not authorize spends. PQ verification precompiles are targeted for 2027-02-05 and are not the default path.",
-      "checkedAt": "2026-12-18T08:33:36.459Z",
+      "checkedAt": "2026-12-19T08:09:39.063Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
         "https://x.com/LayerZero_Core/status/2129015920853131429",
-        "https://x.com/LayerZero_Core/status/2133261230374793507",
-        "http://substrate.stackexchange.com/questions/982/why-does-the-all-0-public-key-have-a-known-private-key-in-sr25519-and-ed25519?r=SearchResults",
-        "https://1inch.com/tokens/ethereum/zro"
+        "https://thedefiant.io/news/blockchains/layerzero-sets-dec-18-for-first-fork-in-zero-s-post-quantum-plan",
+        "https://0xzx.com/ja/news/nezspcq",
+        "https://arxiv.org/html/2611.08108v1"
       ]
     },
-    "lastCheckedAt": "2026-12-18T08:33:36.459Z"
+    "lastCheckedAt": "2026-12-19T08:09:39.063Z"
   },
   "xdc": {
     "signatures": {
