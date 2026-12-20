@@ -7496,6 +7496,12 @@
     "mexc",
     "crypto-com-exchange"
   ],
+  "vow": [
+    "mexc",
+    "poloniex",
+    "bitrue",
+    "hitbtc"
+  ],
   "vr": [
     "kucoin",
     "htx",
