@@ -87,45 +87,45 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2027-06-30",
-      "nore": "Mainnet still uses ECDSA for accounts and BLS for validators. leanXMSS/leanSPHINCS are devnet-only. The public target is H1 2027, not a fixed fork; Hegotá (EF favors Q1 2027) is opt-in frames and key registration, and the consensus cutover is undecided.",
-      "checkedAt": "2026-12-14T09:40:39.982Z",
+      "nore": "Mainnet still uses ECDSA for accounts and BLS for validators. leanXMSS and leanSPHINCS remain devnet-only. H1 2027 is the public target, not a fixed fork; Hegotá (EF favors Q1 2027, no activation date) is opt-in frames and key registration, and the consensus cutover is still undecided.",
+      "checkedAt": "2026-12-22T09:09:09.319Z",
       "sources": [
         "https://pq.ethereum.org/faq/",
         "https://pq.ethereum.org/transition/",
+        "https://pq.ethereum.org/plan/",
         "https://blog.ethereum.org/2026/12/08/pqai-2",
         "https://ethereum.org/roadmap/security/quantum-resistance/",
-        "https://ethereum.org/roadmap/security/",
-        "https://catapult.trade/data/news/key-facts-hegota-targets-q1-2027-eip-8483-adopted-pq-orbit-assessed-e1ba52"
+        "https://blog.ethereum.org/2026/09/07/protocol-priorities"
       ]
     },
     "addresses": {
       "status": "no",
       "nore": "EOA addresses remain the last 20 bytes of Keccak-256 of an ECDSA public key, not a PQ public key or PQ-native ID. The plan keeps the same account and changes authorization; no address-format migration date is set.",
-      "checkedAt": "2026-12-14T09:40:39.982Z",
+      "checkedAt": "2026-12-22T09:09:09.319Z",
       "sources": [
         "https://ethereum.org/developers/docs/accounts/",
+        "https://pq.ethereum.org/faq/",
         "https://ethereum.org/roadmap/security/quantum-resistance/",
         "https://pq.ethereum.org/transition/",
-        "https://ethereum.org/roadmap/security/",
-        "https://catapult.trade/data/news/key-facts-hegota-targets-q1-2027-eip-8483-adopted-pq-orbit-assessed-e1ba52",
-        "https://terminal.kryptomagazin.cz/en/quantum-readiness/ethereum"
+        "https://info.etherscan.com/is-my-address-quantum-safe/",
+        "https://blog.ethereum.org/2026/09/07/protocol-priorities"
       ]
     },
     "transactions": {
       "status": "no",
       "plannedDate": "2027-06-30",
-      "nore": "Production transactions are still authorized by ECDSA. EIP-8141 frame transactions are scheduled for Hegotá but not on mainnet and would be opt-in. H1 2027 is the target for quantum-resistant transactions, not a confirmed activation day; ECDSA stays the default until a later cutover.",
-      "checkedAt": "2026-12-14T09:40:39.982Z",
+      "nore": "Production transactions are still authorized by ECDSA. EIP-8141 frame transactions are scheduled for Hegotá but are not on mainnet and would be opt-in. H1 2027 is the target for quantum-resistant transactions, not a confirmed activation day; ECDSA stays the default until a later cutover.",
+      "checkedAt": "2026-12-22T09:09:09.319Z",
       "sources": [
         "https://ethereum.org/roadmap/security/quantum-resistance/",
         "https://pq.ethereum.org/plan/",
         "https://pq.ethereum.org/transition/",
+        "https://pq.ethereum.org/faq/",
         "https://blog.ethereum.org/2026/12/08/pqai-2",
-        "https://ethereum.org/roadmap/security/",
-        "https://catapult.trade/data/news/key-facts-hegota-targets-q1-2027-eip-8483-adopted-pq-orbit-assessed-e1ba52"
+        "https://blog.ethereum.org/2026/09/07/protocol-priorities"
       ]
     },
-    "lastCheckedAt": "2026-12-14T09:40:39.982Z"
+    "lastCheckedAt": "2026-12-22T09:09:09.319Z"
   },
   "usdc": {
     "signatures": {
@@ -2837,45 +2837,45 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "Guardians already sign with ML-DSA, but default user spends use Ethereum ECDSA secp256k1 and validator consensus is not yet the planned P-521+ML-DSA-87 hybrid. As of 2026-12-21, public EVM Zone docs still describe classical tx types 0/1/2/4; Gingerbread (scheduled 2026-12-18) is not confirmed to have changed default spend or consensus signatures. End-to-end target remains 2027-02-05.",
-      "checkedAt": "2026-12-21T09:10:55.187Z",
+      "nore": "Guardians already sign with ML-DSA, but that does not authorize user spends or validator votes. Default spends use Ethereum ECDSA secp256k1. Consensus is not yet the planned P-521+ML-DSA-87 hybrid. As of 2026-12-22, PQ Tracker still lists Gingerbread (18 Dec) as underway, and public EVM Zone docs still describe classical tx types 0/1/2/4. End-to-end target remains 2027-02-05.",
+      "checkedAt": "2026-12-22T09:10:33.789Z",
       "sources": [
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
         "https://docs.layerzero.network/chain/evm-zone",
         "https://docs.layerzero.network/chain/beacon-chain",
         "https://x.com/LayerZero_Core/status/2133261230374793507",
         "https://pqtracker.xyz/dates/",
-        "https://catapult.trade/data/news/layerzero-moves-post-quantum-upgrade-schedule-to-february-2027-f1a60f"
+        "http://substrate.stackexchange.com/questions/982/why-does-the-all-0-public-key-have-a-known-private-key-in-sr25519-and-ed25519?r=SearchResults"
       ]
     },
     "addresses": {
       "status": "no",
       "nore": "EVM Zone uses Ethereum-style addresses; existing wallets and contracts work unchanged. Accounts are not built from PQ keys. The 2027-02-05 plan adds PQ signature precompiles and account abstraction, not a PQ-native address format.",
-      "checkedAt": "2026-12-21T09:10:55.187Z",
+      "checkedAt": "2026-12-22T09:10:33.789Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
-        "https://catapult.trade/data/news/layerzero-moves-post-quantum-upgrade-schedule-to-february-2027-f1a60f",
-        "https://catapult.trade/data/news/layerzero-s-zero-plans-eight-week-quantum-security-upgrade-first-rollout-planned-81d820",
-        "https://commonware.xyz/code/v2026.9.0/cryptography/curve25519/src/signing.rs",
-        "https://crypto-economy.com/layerzero-aims-to-make-zero-blockchain-quantum-resistant-by-february-5/"
+        "https://www.alchemy.com/blog/zero-mainnet-is-live-on-alchemy",
+        "http://substrate.stackexchange.com/questions/982/why-does-the-all-0-public-key-have-a-known-private-key-in-sr25519-and-ed25519?r=SearchResults",
+        "https://blockchaingandalf.substack.com/p/chasing-the-zero-address",
+        "https://blocking.net/reports/on-chain-ai-agent-stack/"
       ]
     },
     "transactions": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "User txs are Ethereum types 0/1/2/4, authorized with ECDSA secp256k1. Lattice proofs and Guardian ML-DSA do not authorize spends. PQ verification precompiles are targeted for 2027-02-05 and are not the default path. As of 2026-12-21, no public confirmation that Gingerbread changed tx authorization.",
-      "checkedAt": "2026-12-21T09:10:55.187Z",
+      "nore": "User txs are Ethereum types 0/1/2/4, authorized with ECDSA secp256k1. Lattice proofs and Guardian ML-DSA do not authorize spends. PQ verification precompiles are targeted for 2027-02-05 and are not the default path. As of 2026-12-22, no public confirmation that Gingerbread changed tx authorization.",
+      "checkedAt": "2026-12-22T09:10:33.789Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
         "https://thedefiant.io/news/blockchains/layerzero-sets-dec-18-for-first-fork-in-zero-s-post-quantum-plan",
         "https://pqtracker.xyz/dates/",
-        "https://catapult.trade/data/news/layerzero-moves-post-quantum-upgrade-schedule-to-february-2027-f1a60f",
-        "https://catapult.trade/data/news/layerzero-s-zero-plans-eight-week-quantum-security-upgrade-first-rollout-planned-81d820"
+        "http://substrate.stackexchange.com/questions/982/why-does-the-all-0-public-key-have-a-known-private-key-in-sr25519-and-ed25519?r=SearchResults",
+        "https://blockchaingandalf.substack.com/p/chasing-the-zero-address"
       ]
     },
-    "lastCheckedAt": "2026-12-21T09:10:55.187Z"
+    "lastCheckedAt": "2026-12-22T09:10:33.789Z"
   },
   "xdc": {
     "signatures": {

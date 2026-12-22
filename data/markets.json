@@ -974,6 +974,18 @@
     "whitebit",
     "kcex"
   ],
+  "bank": [
+    "binance",
+    "bitget",
+    "upbit",
+    "gate",
+    "htx",
+    "kucoin",
+    "binance-tr",
+    "bithumb",
+    "lbank",
+    "toobit"
+  ],
   "bard": [
     "binance",
     "upbit",
@@ -2824,6 +2836,17 @@
     "bingx",
     "bithumb",
     "toobit"
+  ],
+  "fold": [
+    "upbit",
+    "gate",
+    "kraken",
+    "bithumb",
+    "lbank",
+    "ourbit",
+    "kcex",
+    "bitvavo",
+    "mexc"
   ],
   "folks": [
     "kucoin",
@@ -8299,5 +8322,17 @@
     "bingx",
     "hotcoin-global",
     "kcex"
+  ],
+  "龙虾": [
+    "binance-alpha",
+    "gate",
+    "kucoin",
+    "htx",
+    "lbank",
+    "mgbx",
+    "kcex",
+    "weex",
+    "mexc",
+    "xt"
   ]
 }
