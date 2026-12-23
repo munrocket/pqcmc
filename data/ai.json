@@ -2837,45 +2837,45 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "Guardians already sign with ML-DSA, but that does not authorize user spends or validator votes. Default spends use Ethereum ECDSA secp256k1. Consensus is not yet the planned P-521+ML-DSA-87 hybrid. As of 2026-12-22, PQ Tracker still lists Gingerbread (18 Dec) as underway, and public EVM Zone docs still describe classical tx types 0/1/2/4. End-to-end target remains 2027-02-05.",
-      "checkedAt": "2026-12-22T09:10:33.789Z",
+      "nore": "Guardians already sign with ML-DSA, but that does not authorize user spends or validator votes. Default spends use Ethereum ECDSA secp256k1. Consensus is not yet the planned P-521+ML-DSA-87 hybrid. As of 2026-12-23, PQ Tracker still lists Gingerbread (18 Dec) as underway, and public EVM Zone docs still describe classical tx types 0/1/2/4. End-to-end target remains 2027-02-05.",
+      "checkedAt": "2026-12-23T08:58:38.159Z",
       "sources": [
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
         "https://docs.layerzero.network/chain/evm-zone",
         "https://docs.layerzero.network/chain/beacon-chain",
         "https://x.com/LayerZero_Core/status/2133261230374793507",
         "https://pqtracker.xyz/dates/",
-        "http://substrate.stackexchange.com/questions/982/why-does-the-all-0-public-key-have-a-known-private-key-in-sr25519-and-ed25519?r=SearchResults"
+        "https://1inch.com/tokens/ethereum/zro"
       ]
     },
     "addresses": {
       "status": "no",
       "nore": "EVM Zone uses Ethereum-style addresses; existing wallets and contracts work unchanged. Accounts are not built from PQ keys. The 2027-02-05 plan adds PQ signature precompiles and account abstraction, not a PQ-native address format.",
-      "checkedAt": "2026-12-22T09:10:33.789Z",
+      "checkedAt": "2026-12-23T08:58:38.159Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
-        "https://www.alchemy.com/blog/zero-mainnet-is-live-on-alchemy",
-        "http://substrate.stackexchange.com/questions/982/why-does-the-all-0-public-key-have-a-known-private-key-in-sr25519-and-ed25519?r=SearchResults",
-        "https://blockchaingandalf.substack.com/p/chasing-the-zero-address",
-        "https://blocking.net/reports/on-chain-ai-agent-stack/"
+        "https://1inch.com/tokens/ethereum/zro",
+        "https://balance0014.github.io/post-quantum-blockchains/llms.txt",
+        "https://catapult.trade/data/news/layerzero-moves-post-quantum-upgrade-schedule-to-february-2027-f1a60f",
+        "https://catapult.trade/data/news/layerzero-s-zero-plans-eight-week-quantum-security-upgrade-first-rollout-planned-81d820"
       ]
     },
     "transactions": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "User txs are Ethereum types 0/1/2/4, authorized with ECDSA secp256k1. Lattice proofs and Guardian ML-DSA do not authorize spends. PQ verification precompiles are targeted for 2027-02-05 and are not the default path. As of 2026-12-22, no public confirmation that Gingerbread changed tx authorization.",
-      "checkedAt": "2026-12-22T09:10:33.789Z",
+      "nore": "User txs are Ethereum types 0/1/2/4, authorized with ECDSA secp256k1. Lattice proofs and Guardian ML-DSA do not authorize spends. PQ verification precompiles are targeted for 2027-02-05 and are not the default path. As of 2026-12-23, no public confirmation that Gingerbread changed tx authorization.",
+      "checkedAt": "2026-12-23T08:58:38.159Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
-        "https://thedefiant.io/news/blockchains/layerzero-sets-dec-18-for-first-fork-in-zero-s-post-quantum-plan",
         "https://pqtracker.xyz/dates/",
-        "http://substrate.stackexchange.com/questions/982/why-does-the-all-0-public-key-have-a-known-private-key-in-sr25519-and-ed25519?r=SearchResults",
-        "https://blockchaingandalf.substack.com/p/chasing-the-zero-address"
+        "https://thedefiant.io/news/blockchains/layerzero-sets-dec-18-for-first-fork-in-zero-s-post-quantum-plan",
+        "https://1inch.com/tokens/ethereum/zro",
+        "https://balance0014.github.io/post-quantum-blockchains/llms.txt"
       ]
     },
-    "lastCheckedAt": "2026-12-22T09:10:33.789Z"
+    "lastCheckedAt": "2026-12-23T08:58:38.159Z"
   },
   "xdc": {
     "signatures": {

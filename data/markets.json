@@ -6921,6 +6921,9 @@
     "crypto-com-exchange",
     "kraken"
   ],
+  "tcentx": [
+    "okx"
+  ],
   "tel": [
     "kucoin",
     "bybit",
