@@ -1113,5 +1113,10 @@
     "shortname": "atlantis-exchange-pro",
     "name": "Atlantis Exchange Pro",
     "url": "https://atlantispro.io/"
+  },
+  "million": {
+    "shortname": "million",
+    "name": "Million",
+    "url": "https://www.million.com"
   }
 }

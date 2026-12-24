@@ -6921,6 +6921,12 @@
     "crypto-com-exchange",
     "kraken"
   ],
+  "tbk": [
+    "gate",
+    "hotcoin-global",
+    "mexc",
+    "idax-exchange"
+  ],
   "tcentx": [
     "okx"
   ],
