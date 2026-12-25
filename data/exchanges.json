@@ -1118,5 +1118,10 @@
     "shortname": "million",
     "name": "Million",
     "url": "https://www.million.com"
+  },
+  "exmo-me": {
+    "shortname": "exmo-me",
+    "name": "EXMO.ME",
+    "url": "https://exmo.me/"
   }
 }

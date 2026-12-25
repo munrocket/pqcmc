@@ -3773,6 +3773,16 @@
     "nexchange",
     "cofinex"
   ],
+  "kekius": [
+    "gate",
+    "lbank",
+    "bitunix",
+    "xt",
+    "kcex",
+    "mexc",
+    "poloniex",
+    "bitkan"
+  ],
   "kernel": [
     "binance",
     "coinbase-exchange",
