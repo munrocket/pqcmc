@@ -440,6 +440,11 @@
     "kucoin",
     "blofin"
   ],
+  "ant": [
+    "bingx",
+    "ourbit",
+    "mexc"
+  ],
   "antb": [
     "binance",
     "bingx",
@@ -1802,6 +1807,18 @@
     "gate",
     "mexc",
     "htx"
+  ],
+  "core": [
+    "coinbase-exchange",
+    "okx",
+    "gate",
+    "bybit",
+    "bitget",
+    "lbank",
+    "bingx",
+    "deepcoin",
+    "coinw",
+    "kcex"
   ],
   "coti": [
     "binance",
