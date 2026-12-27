@@ -5368,6 +5368,17 @@
     "bitunix",
     "biconomy"
   ],
+  "play": [
+    "binance-alpha",
+    "kraken",
+    "kucoin",
+    "ourbit",
+    "biconomy",
+    "mexc",
+    "orangex",
+    "bitkan",
+    "bitdelta"
+  ],
   "plume": [
     "binance",
     "coinbase-exchange",
