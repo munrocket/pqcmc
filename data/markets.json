@@ -660,6 +660,16 @@
     "changenow",
     "nonkyc"
   ],
+  "artx": [
+    "bitget",
+    "bingx",
+    "ourbit",
+    "mexc",
+    "weex",
+    "binance-alpha",
+    "grovex",
+    "hibt"
+  ],
   "arx": [
     "coinbase-exchange",
     "bitget",

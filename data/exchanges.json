@@ -1123,5 +1123,15 @@
     "shortname": "exmo-me",
     "name": "EXMO.ME",
     "url": "https://exmo.me/"
+  },
+  "gopax": {
+    "shortname": "gopax",
+    "name": "GOPAX",
+    "url": "https://www.gopax.co.kr"
+  },
+  "5dax": {
+    "shortname": "5dax",
+    "name": "5DAX",
+    "url": "https://5dax.com/"
   }
 }
