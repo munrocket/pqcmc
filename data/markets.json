@@ -965,6 +965,18 @@
     "biconomy",
     "orangex"
   ],
+  "banana": [
+    "binance",
+    "okx",
+    "gate",
+    "htx",
+    "kucoin",
+    "binance-tr",
+    "lbank",
+    "toobit",
+    "tokocrypto",
+    "ourbit"
+  ],
   "bananas31": [
     "binance",
     "gate",
@@ -3008,6 +3020,18 @@
     "hotcoin-global",
     "koinbx",
     "picol"
+  ],
+  "gen": [
+    "bitget",
+    "gate",
+    "kraken",
+    "kucoin",
+    "bithumb",
+    "ourbit",
+    "blofin",
+    "biconomy",
+    "hotcoin-global",
+    "kcex"
   ],
   "genius": [
     "binance",
