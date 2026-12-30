@@ -2153,45 +2153,44 @@
   "algo": {
     "signatures": {
       "status": "no",
-      "nore": "Default account and consensus signatures remain Ed25519. Opt-in Falcon-1024 is live on mainnet since Aug 2026; broad resilience, including consensus signatures, is targeted by end-2027, with no fixed cutover date.",
-      "checkedAt": "2026-12-05T02:53:04.686Z",
+      "nore": "Default account and consensus signatures remain Ed25519. Falcon-1024 is opt-in on mainnet since Aug 2026; Falcon-512 and ML-DSA are not production-enabled. Broad consensus PQ resilience is targeted by end-2027, with no fixed cutover date.",
+      "checkedAt": "2026-12-30T09:35:30.687Z",
       "sources": [
-        "https://algorand.co/blog/how-algorand-uses-post-quantum-signatures",
-        "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap",
+        "https://dev.algorand.co/concepts/accounts/post-quantum/",
+        "https://algorand.co/blog/pq-matters-december-2026",
+        "https://algorand.co/blog/beyond-layer-1-algorand-is-all-in-on-post-quantum-security-for-the-digital-economy",
         "https://algorand.co/technology/post-quantum",
-        "https://github.com/algorand/go-algorand/releases",
-        "https://algorand.co/blog/algorand-foundation-announces-post-quantum-security-roadmap-targets-broad-quantum-resilience-by-2027",
-        "https://layerqu.com/chains/algorand/"
+        "https://algorand.co/blog/10-questions-to-ask-your-custodian-about-quantum-risk",
+        "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap"
       ]
     },
     "addresses": {
       "status": "no",
-      "nore": "Default addresses are Ed25519 public keys. Salted SHA-512/256 PQ addresses that are not curve points exist only for opt-in Falcon accounts; existing addresses are not auto-migrated.",
-      "checkedAt": "2026-12-05T02:53:04.686Z",
+      "nore": "Default addresses are Ed25519 public keys. Salted SHA-512/256 addresses from Falcon keys exist only for opt-in PQ accounts; existing addresses are not auto-migrated.",
+      "checkedAt": "2026-12-30T09:35:30.687Z",
       "sources": [
         "https://dev.algorand.co/concepts/accounts/post-quantum/",
-        "https://algorand.co/blog/enhancing-on-chain-flavor-in-algorand-5-0-part-1-salt",
-        "https://github.com/algorand/go-algorand/releases",
-        "https://algorand.co/blog/algorand-foundation-announces-post-quantum-security-roadmap-targets-broad-quantum-resilience-by-2027",
-        "https://layerqu.com/chains/algorand/",
-        "https://algorand.co/blog/enhancing-on-chain-flavor-in-algorand-5.0-part-1-salt"
+        "https://algorand.co/blog/getting-ahead-of-the-elliptic-curve-whats-in-the-next-consensus-upgrade",
+        "https://algorand.co/blog/pq-matters-december-2026",
+        "https://algorand.co/blog/10-questions-to-ask-your-custodian-about-quantum-risk",
+        "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap",
+        "https://algorand.co/blog/algorand-post-quantum-ledger"
       ]
     },
     "transactions": {
       "status": "no",
-      "nore": "Default transactions are still Ed25519-authorized. Falcon-authorized transactions have been on mainnet since Nov 2025 and natively since Aug 2026, but remain optional.",
-      "checkedAt": "2026-12-05T02:53:04.686Z",
+      "nore": "Default transactions are Ed25519-authorized. Falcon pqsig spends are optional on mainnet; ML-DSA and Falcon-512 authorization are not production-enabled.",
+      "checkedAt": "2026-12-30T09:35:30.687Z",
       "sources": [
+        "https://dev.algorand.co/concepts/accounts/post-quantum/",
         "https://algorand.co/blog/technical-brief-quantum-resistant-transactions-on-algorand-with-falcon-signatures",
-        "https://algorand.co/blog/algorand-2.0-post-quantum-security-for-the-entire-digital-economy",
-        "https://algorand.co/post-quantum-track-record-algorand",
-        "https://github.com/algorand/go-algorand/releases",
-        "https://algorand.co/blog/algorand-foundation-announces-post-quantum-security-roadmap-targets-broad-quantum-resilience-by-2027",
-        "https://layerqu.com/chains/algorand/"
+        "https://algorand.co/blog/beyond-layer-1-algorand-is-all-in-on-post-quantum-security-for-the-digital-economy",
+        "https://algorand.co/blog/pq-matters-december-2026",
+        "https://algorand.co/blog/10-questions-to-ask-your-custodian-about-quantum-risk",
+        "https://algorand.co/blog/algorand-post-quantum-cryptography-roadmap"
       ]
     },
-    "lastCheckedAt": "2026-12-05T02:53:04.686Z",
-    "lastForcedAt": "2026-12-05T02:53:04.687Z"
+    "lastCheckedAt": "2026-12-30T09:35:30.687Z"
   },
   "morpho": {
     "signatures": {
@@ -2833,45 +2832,45 @@
     "signatures": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "Guardians already sign with ML-DSA, but that does not authorize user spends or validator votes. Default spends use ECDSA secp256k1 on Zero's EVM Zone and on the Ethereum ZRO ERC-20. Consensus is not yet the planned P-521+ML-DSA-87 hybrid. As of 2026-12-29, PQ Tracker still lists Gingerbread (18 Dec) as underway, and EVM Zone docs still describe classical tx types 0/1/2/4. End-to-end target remains 2027-02-05.",
-      "checkedAt": "2026-12-29T09:55:03.256Z",
+      "nore": "Guardians already sign with ML-DSA, but that does not authorize user spends or validator votes. Default spends use ECDSA secp256k1 on Zero's EVM Zone and on the Ethereum ZRO ERC-20. Consensus is not yet the planned P-521+ML-DSA-87 hybrid. As of 2026-12-30, PQ Tracker still lists Gingerbread (18 Dec) as underway, and EVM Zone docs still describe classical tx types 0/1/2/4. End-to-end target remains 2027-02-05.",
+      "checkedAt": "2026-12-30T09:36:40.969Z",
       "sources": [
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
         "https://docs.layerzero.network/chain/evm-zone",
         "https://docs.layerzero.network/chain/beacon-chain",
         "https://pqtracker.xyz/dates/",
-        "https://x.com/LayerZero_Core/status/2133261230374793507",
-        "https://catapult.trade/data/news/layerzero-moves-post-quantum-upgrade-schedule-to-february-2027-f1a60f"
+        "https://pqtracker.xyz/dates.md",
+        "https://1inch.com/tokens/zro"
       ]
     },
     "addresses": {
       "status": "no",
       "nore": "EVM Zone uses Ethereum-style addresses; existing wallets and contracts work unchanged. The Ethereum ZRO ERC-20 uses the same classical address format. Accounts are not built from PQ keys. The 2027-02-05 plan adds PQ signature precompiles and account abstraction, not a PQ-native address format.",
-      "checkedAt": "2026-12-29T09:55:03.256Z",
+      "checkedAt": "2026-12-30T09:36:40.969Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
         "https://layerzero.network/blog/reintroducing-zro",
-        "https://ethscanner.io/token/0x6985884C4392D348587B19cb9eAAf157F13271cd",
-        "https://catapult.trade/data/news/layerzero-moves-post-quantum-upgrade-schedule-to-february-2027-f1a60f",
-        "https://catapult.trade/data/news/layerzero-s-zero-plans-eight-week-quantum-security-upgrade-first-rollout-planned-81d820"
+        "https://1inch.com/tokens/zro",
+        "https://alearesearch.io/newsletters/zero-better-markets",
+        "https://blockchainreporter.net/layerzero-zero-mainnet-launch-validators/"
       ]
     },
     "transactions": {
       "status": "no",
       "plannedDate": "2027-02-05",
-      "nore": "User txs on the EVM Zone are Ethereum types 0/1/2/4, authorized with ECDSA secp256k1; the Ethereum ZRO token inherits the same. Lattice proofs and Guardian ML-DSA do not authorize spends. PQ verification precompiles are targeted for 2027-02-05 and are not the default path. As of 2026-12-29, PQ Tracker still lists Gingerbread as underway, with no public confirmation it changed tx authorization.",
-      "checkedAt": "2026-12-29T09:55:03.256Z",
+      "nore": "User txs on the EVM Zone are Ethereum types 0/1/2/4, authorized with ECDSA secp256k1; the Ethereum ZRO token inherits the same. Lattice proofs and Guardian ML-DSA do not authorize spends. PQ verification precompiles are targeted for 2027-02-05 and are not the default path. As of 2026-12-30, PQ Tracker still lists Gingerbread as underway, with no public confirmation it changed tx authorization.",
+      "checkedAt": "2026-12-30T09:36:40.969Z",
       "sources": [
         "https://docs.layerzero.network/chain/evm-zone",
         "https://layerzero.network/blog/the-last-blockchain-architecture-in-a-post-quantum-world",
         "https://pqtracker.xyz/dates/",
         "https://docs.layerzero.network/chain/beacon-chain",
-        "https://catapult.trade/data/news/layerzero-moves-post-quantum-upgrade-schedule-to-february-2027-f1a60f",
-        "https://catapult.trade/data/news/layerzero-s-zero-plans-eight-week-quantum-security-upgrade-first-rollout-planned-81d820"
+        "https://pqtracker.xyz/dates.md",
+        "https://1inch.com/tokens/zro"
       ]
     },
-    "lastCheckedAt": "2026-12-29T09:55:03.256Z"
+    "lastCheckedAt": "2026-12-30T09:36:40.969Z"
   },
   "xdc": {
     "signatures": {

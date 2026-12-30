@@ -4700,6 +4700,9 @@
     "gate",
     "poloniex"
   ],
+  "mwxt": [
+    "mexc"
+  ],
   "mx": [
     "mexc",
     "bitget",
@@ -5565,6 +5568,18 @@
   ],
   "prespcx": [
     "bitget"
+  ],
+  "prl": [
+    "upbit",
+    "coinbase-exchange",
+    "bitget",
+    "gate",
+    "binance-alpha",
+    "kucoin",
+    "bithumb",
+    "lbank",
+    "ourbit",
+    "toobit"
   ],
   "pro": [
     "coinbase-exchange",
