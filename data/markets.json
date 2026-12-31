@@ -1475,6 +1475,12 @@
     "changenow",
     "venus"
   ],
+  "bzz": [
+    "gate",
+    "mexc",
+    "digifinex",
+    "bitkan"
+  ],
   "c": [
     "binance",
     "bitget",
@@ -5235,6 +5241,10 @@
     "lbank",
     "ourbit"
   ],
+  "osak": [
+    "xt",
+    "ourbit"
+  ],
   "osmo": [
     "binance",
     "coinbase-exchange",
@@ -6068,6 +6078,9 @@
     "blockfin",
     "revolut-x"
   ],
+  "rsoxl": [
+    "bitget"
+  ],
   "rsoxs": [
     "bitget"
   ],
@@ -6742,6 +6755,16 @@
     "mexc",
     "crypto-com-exchange",
     "htx"
+  ],
+  "star": [
+    "binance-alpha",
+    "kucoin",
+    "xt",
+    "ourbit",
+    "biconomy",
+    "kcex",
+    "mexc",
+    "cofinex"
   ],
   "stbl": [
     "gate",
