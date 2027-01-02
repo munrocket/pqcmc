@@ -5426,6 +5426,10 @@
     "bitkan",
     "bitdelta"
   ],
+  "pln": [
+    "mexc",
+    "bitkub"
+  ],
   "plume": [
     "binance",
     "coinbase-exchange",
@@ -7392,6 +7396,18 @@
     "changenow",
     "bitdelta",
     "cofinex"
+  ],
+  "us": [
+    "binance-alpha",
+    "gate",
+    "bitget",
+    "kraken",
+    "kucoin",
+    "bithumb",
+    "bingx",
+    "xt",
+    "toobit",
+    "ourbit"
   ],
   "usat": [
     "bybit",
